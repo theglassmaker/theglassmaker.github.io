@@ -3,224 +3,363 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GlassCast: every show, in its own color</title>
-  <meta name="description" content="GlassCast is a free podcast app for Android phones and Google TV. The player takes its colors from the cover. No ads, no account.">
-  <meta name="theme-color" content="#0e0d11">
-  <link rel="icon" href="/favicon.png">
+  <title>GlassCast: a podcast app made of Material Glass</title>
+  <meta name="description" content="GlassCast is a free podcast app for Android phones and Google TV. Flat, bright color, with real glass wherever something floats. No ads, no account.">
+  <meta name="theme-color" content="#fbe28c">
+  <link rel="icon" href="../favicon.png">
   <link rel="alternate" hreflang="en" href="https://anixitea.github.io/glasscast/">
   <link rel="alternate" hreflang="ko" href="https://anixitea.github.io/glasscast/ko/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anixitea.github.io/glasscast/">
-  <meta property="og:title" content="GlassCast: every show, in its own color">
-  <meta property="og:description" content="A free podcast app for Android. No ads, no account.">
+  <meta property="og:title" content="GlassCast: a podcast app made of Material Glass">
+  <meta property="og:description" content="A free podcast app for Android phones and Google TV. No ads, no account.">
   <meta property="og:image" content="https://anixitea.github.io/glasscast/og-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/glasscast/campaign.css">
-  <link rel="stylesheet" href="/glasscast/sea.css">
+  <meta name="twitter:site" content="@thegIassmaker">
+  <meta name="twitter:creator" content="@thegIassmaker">
+  <link rel="preload" href="fonts/display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="glasscast.css">
+  <link rel="stylesheet" href="sea.css">
   <script>
     // The look picked on an earlier visit (or ?look=sea in the address), set
-    // before the first paint so the page doesn't flash dark first. sea.js does
-    // the rest.
+    // before the first paint so the page doesn't change under you. look.js
+    // does the rest.
     (function () {
-      var page = document.documentElement, asked = /[?&]look=(sea|original)\b/.exec(location.search), sea = false;
+      var page = document.documentElement, asked = /[?&]look=(sea|material|original)\b/.exec(location.search), look = null;
+      page.classList.add("js");
       try {
         if (asked) localStorage.setItem("glasscast-look", asked[1]);
-        sea = (asked ? asked[1] : localStorage.getItem("glasscast-look")) === "sea";
+        look = asked ? asked[1] : localStorage.getItem("glasscast-look");
       } catch (e) {
-        sea = !!asked && asked[1] === "sea";
+        look = asked && asked[1];
       }
-      if (!sea) return;
-      page.dataset.look = "sea";
-      var font = document.createElement("link");
-      font.rel = "stylesheet";
-      font.href = "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap";
-      font.setAttribute("data-sea-font", "");
-      document.head.appendChild(font);
+      if (look === "sea") page.dataset.look = "sea";
     })();
   </script>
 </head>
 <body>
-  <header class="hero">
-    <img class="glow" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="" aria-hidden="true">
-    <div class="wrap">
-      <div class="top">
-        <a class="brand" href="/"><img src="/glasscast/icon.webp" alt="">GlassCast</a>
-        <nav aria-label="Site">
-          <button class="look-switch" type="button" role="switch" aria-checked="false"><span>Sea Glass</span><span class="look-track" aria-hidden="true"><span class="look-bead"></span></span></button>
-          <a class="wide-only" href="/glasscast/privacy/">Privacy</a>
-          <a href="/glasscast/ko/" lang="ko" hreflang="ko">한국어</a>
-        </nav>
-      </div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>Every show,<br>in its own color.</h1>
-          <p class="lede">A free podcast app for Android phones and Google TV. The player takes its colors from the cover of whatever you're listening to. No ads, no account.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              Download for Android
-            </a>
-            <a class="button" href="#features">See what it does</a>
-          </div>
-        </div>
-        <div class="hero-phone">
-          <img class="pebble lilac" src="/glasscast/pebbles/lilac.webp" alt="" aria-hidden="true" width="148" height="150" loading="lazy">
-          <img class="pebble mint" src="/glasscast/pebbles/mint.webp" alt="" aria-hidden="true" width="104" height="114" loading="lazy">
-          <img class="phone" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="GlassCast's player, colored by the cover of the episode playing" width="800" height="1670">
-        </div>
-      </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ck7" viewBox="0 0 100 100"><path d="M100 50C100 51.87 99.6 53.74 98.89 55.51C98.18 57.28 97.17 58.95 96.07 60.52C94.98 62.08 93.82 63.54 92.78 64.97C91.74 66.4 90.83 67.82 90.11 69.32C89.39 70.82 88.85 72.41 88.37 74.11C87.9 75.82 87.49 77.64 86.95 79.47C86.41 81.29 85.73 83.13 84.79 84.79C83.85 86.45 82.64 87.93 81.17 89.09C79.71 90.26 78 91.11 76.17 91.66C74.35 92.21 72.41 92.46 70.5 92.58C68.6 92.7 66.74 92.7 64.97 92.78C63.2 92.86 61.53 93.03 59.91 93.4C58.28 93.77 56.7 94.34 55.07 95.04C53.45 95.73 51.77 96.54 50 97.26C48.23 97.98 46.38 98.59 44.49 98.89C42.61 99.19 40.7 99.16 38.87 98.75C37.05 98.33 35.32 97.52 33.75 96.44C32.18 95.35 30.78 93.99 29.5 92.58C28.21 91.17 27.05 89.71 25.89 88.37C24.72 87.04 23.55 85.84 22.24 84.81C20.94 83.77 19.51 82.89 17.95 82.05C16.4 81.21 14.71 80.4 13.05 79.47C11.39 78.53 9.75 77.46 8.34 76.17C6.93 74.89 5.76 73.38 4.95 71.69C4.14 70.01 3.69 68.15 3.56 66.25C3.43 64.34 3.62 62.4 3.93 60.52C4.23 58.63 4.65 56.82 4.96 55.07C5.28 53.33 5.48 51.66 5.48 50C5.48 48.34 5.28 46.67 4.96 44.93C4.65 43.18 4.23 41.37 3.93 39.48C3.62 37.6 3.43 35.66 3.56 33.75C3.69 31.85 4.14 29.99 4.95 28.31C5.76 26.62 6.93 25.11 8.34 23.83C9.75 22.54 11.39 21.47 13.05 20.53C14.71 19.6 16.4 18.79 17.95 17.95C19.51 17.11 20.94 16.23 22.24 15.19C23.55 14.16 24.72 12.96 25.89 11.63C27.05 10.29 28.21 8.83 29.5 7.42C30.78 6.01 32.18 4.65 33.75 3.56C35.32 2.48 37.05 1.67 38.87 1.25C40.7 0.84 42.61 0.81 44.49 1.11C46.38 1.41 48.23 2.02 50 2.74C51.77 3.46 53.45 4.27 55.07 4.96C56.7 5.66 58.28 6.23 59.91 6.6C61.53 6.97 63.2 7.14 64.97 7.22C66.74 7.3 68.6 7.3 70.5 7.42C72.41 7.54 74.35 7.79 76.17 8.34C78 8.89 79.71 9.74 81.17 10.91C82.64 12.07 83.85 13.55 84.79 15.21C85.73 16.87 86.41 18.71 86.95 20.53C87.49 22.36 87.9 24.18 88.37 25.89C88.85 27.59 89.39 29.18 90.11 30.68C90.83 32.18 91.74 33.6 92.78 35.03C93.82 36.46 94.98 37.92 96.07 39.48C97.17 41.05 98.18 42.72 98.89 44.49C99.6 46.26 100 48.13 100 50Z"/></symbol>
+    <symbol id="ck8" viewBox="0 0 100 100"><path d="M100 50C100 51.64 99.64 53.27 99 54.83C98.36 56.38 97.45 57.86 96.48 59.25C95.51 60.63 94.48 61.94 93.59 63.22C92.69 64.51 91.94 65.79 91.38 67.14C90.82 68.49 90.45 69.93 90.17 71.47C89.89 73.01 89.7 74.66 89.41 76.33C89.11 78 88.71 79.68 88.06 81.24C87.41 82.79 86.51 84.2 85.36 85.36C84.2 86.51 82.79 87.41 81.24 88.06C79.68 88.71 78 89.11 76.33 89.41C74.66 89.7 73.01 89.89 71.47 90.17C69.93 90.45 68.49 90.82 67.14 91.38C65.79 91.94 64.51 92.69 63.22 93.59C61.94 94.48 60.63 95.51 59.25 96.48C57.86 97.45 56.38 98.36 54.83 99C53.27 99.64 51.64 100 50 100C48.36 100 46.73 99.64 45.17 99C43.62 98.36 42.14 97.45 40.75 96.48C39.37 95.51 38.06 94.48 36.78 93.59C35.49 92.69 34.21 91.94 32.86 91.38C31.51 90.82 30.07 90.45 28.53 90.17C26.99 89.89 25.34 89.7 23.67 89.41C22 89.11 20.32 88.71 18.76 88.06C17.21 87.41 15.8 86.51 14.64 85.36C13.49 84.2 12.59 82.79 11.94 81.24C11.29 79.68 10.89 78 10.59 76.33C10.3 74.66 10.11 73.01 9.83 71.47C9.55 69.93 9.18 68.49 8.62 67.14C8.06 65.79 7.31 64.51 6.41 63.22C5.52 61.94 4.49 60.63 3.52 59.25C2.55 57.86 1.64 56.38 1 54.83C0.36 53.27 0 51.64 0 50C-0 48.36 0.36 46.73 1 45.17C1.64 43.62 2.55 42.14 3.52 40.75C4.49 39.37 5.52 38.06 6.41 36.78C7.31 35.49 8.06 34.21 8.62 32.86C9.18 31.51 9.55 30.07 9.83 28.53C10.11 26.99 10.3 25.34 10.59 23.67C10.89 22 11.29 20.32 11.94 18.76C12.59 17.21 13.49 15.8 14.64 14.64C15.8 13.49 17.21 12.59 18.76 11.94C20.32 11.29 22 10.89 23.67 10.59C25.34 10.3 26.99 10.11 28.53 9.83C30.07 9.55 31.51 9.18 32.86 8.62C34.21 8.06 35.49 7.31 36.78 6.41C38.06 5.52 39.37 4.49 40.75 3.52C42.14 2.55 43.62 1.64 45.17 1C46.73 0.36 48.36 0 50 0C51.64 -0 53.27 0.36 54.83 1C56.38 1.64 57.86 2.55 59.25 3.52C60.63 4.49 61.94 5.52 63.22 6.41C64.51 7.31 65.79 8.06 67.14 8.62C68.49 9.18 69.93 9.55 71.47 9.83C73.01 10.11 74.66 10.3 76.33 10.59C78 10.89 79.68 11.29 81.24 11.94C82.79 12.59 84.2 13.49 85.36 14.64C86.51 15.8 87.41 17.21 88.06 18.76C88.71 20.32 89.11 22 89.41 23.67C89.7 25.34 89.89 26.99 90.17 28.53C90.45 30.07 90.82 31.51 91.38 32.86C91.94 34.21 92.69 35.49 93.59 36.78C94.48 38.06 95.51 39.37 96.48 40.75C97.45 42.14 98.36 43.62 99 45.17C99.64 46.73 100 48.36 100 50Z"/></symbol>
+    <symbol id="ck9" viewBox="0 0 100 100"><path d="M100 50C100 51.45 99.7 52.91 99.17 54.3C98.64 55.7 97.88 57.03 97.07 58.3C96.27 59.57 95.41 60.78 94.67 61.97C93.93 63.16 93.31 64.35 92.85 65.6C92.4 66.84 92.11 68.15 91.91 69.54C91.71 70.94 91.59 72.41 91.4 73.9C91.2 75.39 90.92 76.9 90.43 78.31C89.94 79.72 89.24 81.03 88.3 82.14C87.37 83.25 86.2 84.17 84.9 84.9C83.6 85.63 82.16 86.17 80.73 86.62C79.29 87.07 77.86 87.44 76.53 87.88C75.19 88.32 73.95 88.83 72.8 89.49C71.65 90.16 70.59 90.98 69.54 91.91C68.5 92.85 67.46 93.9 66.35 94.92C65.24 95.93 64.06 96.91 62.77 97.67C61.49 98.44 60.11 98.99 58.68 99.24C57.25 99.49 55.77 99.45 54.3 99.17C52.84 98.89 51.39 98.38 50 97.8C48.61 97.23 47.27 96.59 45.97 96.07C44.66 95.55 43.39 95.14 42.08 94.91C40.77 94.68 39.44 94.63 38.03 94.67C36.63 94.72 35.15 94.85 33.65 94.92C32.15 94.98 30.61 94.97 29.14 94.73C27.67 94.49 26.26 94.03 25 93.3C23.74 92.57 22.63 91.59 21.69 90.43C20.75 89.27 19.97 87.95 19.27 86.62C18.58 85.28 17.96 83.94 17.3 82.7C16.64 81.46 15.92 80.33 15.07 79.31C14.21 78.3 13.22 77.39 12.12 76.53C11.01 75.66 9.8 74.82 8.6 73.9C7.41 72.98 6.24 71.99 5.27 70.86C4.29 69.73 3.51 68.47 3.02 67.1C2.52 65.73 2.3 64.27 2.33 62.77C2.35 61.28 2.6 59.77 2.93 58.3C3.25 56.83 3.64 55.41 3.93 54.03C4.22 52.66 4.4 51.33 4.4 50C4.4 48.67 4.22 47.34 3.93 45.97C3.64 44.59 3.25 43.17 2.93 41.7C2.6 40.23 2.35 38.72 2.33 37.23C2.3 35.73 2.52 34.27 3.02 32.9C3.51 31.53 4.29 30.27 5.27 29.14C6.24 28.01 7.41 27.02 8.6 26.1C9.8 25.18 11.01 24.34 12.12 23.47C13.22 22.61 14.21 21.7 15.07 20.69C15.92 19.67 16.64 18.54 17.3 17.3C17.96 16.06 18.58 14.72 19.27 13.38C19.97 12.05 20.75 10.73 21.69 9.57C22.63 8.41 23.74 7.43 25 6.7C26.26 5.97 27.67 5.51 29.14 5.27C30.61 5.03 32.15 5.02 33.65 5.08C35.15 5.15 36.63 5.28 38.03 5.33C39.44 5.37 40.77 5.32 42.08 5.09C43.39 4.86 44.66 4.45 45.97 3.93C47.27 3.41 48.61 2.77 50 2.2C51.39 1.62 52.84 1.11 54.3 0.83C55.77 0.55 57.25 0.51 58.68 0.76C60.11 1.01 61.49 1.56 62.77 2.33C64.06 3.09 65.24 4.07 66.35 5.08C67.46 6.1 68.5 7.15 69.54 8.09C70.59 9.02 71.65 9.84 72.8 10.51C73.95 11.17 75.19 11.68 76.53 12.12C77.86 12.56 79.29 12.93 80.73 13.38C82.16 13.83 83.6 14.37 84.9 15.1C86.2 15.83 87.37 16.75 88.3 17.86C89.24 18.97 89.94 20.28 90.43 21.69C90.92 23.1 91.2 24.61 91.4 26.1C91.59 27.59 91.71 29.06 91.91 30.46C92.11 31.85 92.4 33.16 92.85 34.4C93.31 35.65 93.93 36.84 94.67 38.03C95.41 39.22 96.27 40.43 97.07 41.7C97.88 42.97 98.64 44.3 99.17 45.7C99.7 47.09 100 48.55 100 50Z"/></symbol>
+    <symbol id="ck12" viewBox="0 0 100 100"><path d="M100 50C100 51.09 99.79 52.18 99.41 53.24C99.04 54.3 98.51 55.32 97.94 56.31C97.38 57.3 96.79 58.26 96.29 59.21C95.79 60.16 95.38 61.11 95.12 62.09C94.86 63.07 94.73 64.1 94.69 65.17C94.65 66.24 94.68 67.37 94.68 68.51C94.67 69.64 94.62 70.8 94.41 71.9C94.21 73 93.85 74.06 93.3 75C92.76 75.94 92.03 76.78 91.17 77.51C90.32 78.24 89.35 78.86 88.36 79.44C87.38 80.01 86.39 80.54 85.48 81.12C84.57 81.69 83.75 82.31 83.03 83.03C82.31 83.75 81.69 84.57 81.12 85.48C80.54 86.39 80.01 87.38 79.44 88.36C78.86 89.35 78.24 90.32 77.51 91.17C76.78 92.03 75.94 92.76 75 93.3C74.06 93.85 73 94.21 71.9 94.41C70.8 94.62 69.64 94.67 68.51 94.68C67.37 94.68 66.24 94.65 65.17 94.69C64.1 94.73 63.07 94.86 62.09 95.12C61.11 95.38 60.16 95.79 59.21 96.29C58.26 96.79 57.3 97.38 56.31 97.94C55.32 98.51 54.3 99.04 53.24 99.41C52.18 99.79 51.09 100 50 100C48.91 100 47.82 99.79 46.76 99.41C45.7 99.04 44.68 98.51 43.69 97.94C42.7 97.38 41.74 96.79 40.79 96.29C39.84 95.79 38.89 95.38 37.91 95.12C36.93 94.86 35.9 94.73 34.83 94.69C33.76 94.65 32.63 94.68 31.49 94.68C30.36 94.67 29.2 94.62 28.1 94.41C27 94.21 25.94 93.85 25 93.3C24.06 92.76 23.22 92.03 22.49 91.17C21.76 90.32 21.14 89.35 20.56 88.36C19.99 87.38 19.46 86.39 18.88 85.48C18.31 84.57 17.69 83.75 16.97 83.03C16.25 82.31 15.43 81.69 14.52 81.12C13.61 80.54 12.62 80.01 11.64 79.44C10.65 78.86 9.68 78.24 8.83 77.51C7.97 76.78 7.24 75.94 6.7 75C6.15 74.06 5.79 73 5.59 71.9C5.38 70.8 5.33 69.64 5.32 68.51C5.32 67.37 5.35 66.24 5.31 65.17C5.27 64.1 5.14 63.07 4.88 62.09C4.62 61.11 4.21 60.16 3.71 59.21C3.21 58.26 2.62 57.3 2.06 56.31C1.49 55.32 0.96 54.3 0.59 53.24C0.21 52.18 0 51.09 0 50C-0 48.91 0.21 47.82 0.59 46.76C0.96 45.7 1.49 44.68 2.06 43.69C2.62 42.7 3.21 41.74 3.71 40.79C4.21 39.84 4.62 38.89 4.88 37.91C5.14 36.93 5.27 35.9 5.31 34.83C5.35 33.76 5.32 32.63 5.32 31.49C5.33 30.36 5.38 29.2 5.59 28.1C5.79 27 6.15 25.94 6.7 25C7.24 24.06 7.97 23.22 8.83 22.49C9.68 21.76 10.65 21.14 11.64 20.56C12.62 19.99 13.61 19.46 14.52 18.88C15.43 18.31 16.25 17.69 16.97 16.97C17.69 16.25 18.31 15.43 18.88 14.52C19.46 13.61 19.99 12.62 20.56 11.64C21.14 10.65 21.76 9.68 22.49 8.83C23.22 7.97 24.06 7.24 25 6.7C25.94 6.15 27 5.79 28.1 5.59C29.2 5.38 30.36 5.33 31.49 5.32C32.63 5.32 33.76 5.35 34.83 5.31C35.9 5.27 36.93 5.14 37.91 4.88C38.89 4.62 39.84 4.21 40.79 3.71C41.74 3.21 42.7 2.62 43.69 2.06C44.68 1.49 45.7 0.96 46.76 0.59C47.82 0.21 48.91 0 50 0C51.09 -0 52.18 0.21 53.24 0.59C54.3 0.96 55.32 1.49 56.31 2.06C57.3 2.62 58.26 3.21 59.21 3.71C60.16 4.21 61.11 4.62 62.09 4.88C63.07 5.14 64.1 5.27 65.17 5.31C66.24 5.35 67.37 5.32 68.51 5.32C69.64 5.33 70.8 5.38 71.9 5.59C73 5.79 74.06 6.15 75 6.7C75.94 7.24 76.78 7.97 77.51 8.83C78.24 9.68 78.86 10.65 79.44 11.64C80.01 12.62 80.54 13.61 81.12 14.52C81.69 15.43 82.31 16.25 83.03 16.97C83.75 17.69 84.57 18.31 85.48 18.88C86.39 19.46 87.38 19.99 88.36 20.56C89.35 21.14 90.32 21.76 91.17 22.49C92.03 23.22 92.76 24.06 93.3 25C93.85 25.94 94.21 27 94.41 28.1C94.62 29.2 94.67 30.36 94.68 31.49C94.68 32.63 94.65 33.76 94.69 34.83C94.73 35.9 94.86 36.93 95.12 37.91C95.38 38.89 95.79 39.84 96.29 40.79C96.79 41.74 97.38 42.7 97.94 43.69C98.51 44.68 99.04 45.7 99.41 46.76C99.79 47.82 100 48.91 100 50Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.7c0-1.2 1.3-1.9 2.3-1.3l9.2 6.1c.9.6.9 2 0 2.6l-9.2 6.1c-1 .7-2.3 0-2.3-1.2z"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c1.5 0 2.2 1.3 3.5 1.8s2.8.1 3.7 1.2.4 2.5 1 3.7 1.9 2 1.6 3.4-1.7 1.8-2.4 3-.5 2.7-1.8 3.3-2.5-.2-3.8.2S11.5 21.4 10.1 21.1s-1.9-1.7-3.1-2.3-2.7-.4-3.4-1.6.1-2.5-.3-3.8S2 11 2.3 9.7s1.7-1.8 2.3-3 .3-2.7 1.5-3.3 2.6.2 3.9-.2 1-.6 2-.6z"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a9 9 0 0 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.3-.5-.8-.5-1.3 0-1 .9-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3zM6.8 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.7-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.7 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.2" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="18.8" cy="12" r="2.3"/></g></symbol>
+    <symbol id="i-sky" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 19.5A5.2 5.2 0 0 1 6.3 9.2a6.2 6.2 0 0 1 11.7 1.3h.3a4.5 4.5 0 0 1 0 9z"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5v5.2A3.3 3.3 0 0 0 6.8 20.5h.7c.8 0 1.5-.7 1.5-1.5v-4.5c0-.8-.7-1.5-1.5-1.5h-2v-1a6.5 6.5 0 0 1 13 0v1h-2c-.8 0-1.5.7-1.5 1.5V19c0 .8.7 1.5 1.5 1.5h.7a3.3 3.3 0 0 0 3.3-3.3V12A8.5 8.5 0 0 0 12 3.5z"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2.5" y="4.5" width="19" height="12.5" rx="3.2"/><rect x="8" y="18.7" width="8" height="1.9" rx=".95"/></g></symbol>
+    <symbol id="i-bars" viewBox="0 0 92 18"><g fill="currentColor"><g transform="translate(0 2)"><rect y="9" width="3.4" height="5" rx="1.1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1.1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1.1"/><rect x="15" width="3.4" height="14" rx="1.1"/></g><g transform="translate(27 1.4)"><path d="M10 14.6l2.9-3.5a4.6 4.6 0 0 0-5.8 0zM4.6 8.1l1.6 1.9a6 6 0 0 1 7.6 0l1.6-1.9a8.5 8.5 0 0 0-10.8 0zM1 3.8l1.6 1.9a11.6 11.6 0 0 1 14.8 0L19 3.8a14.1 14.1 0 0 0-18 0z"/></g><g transform="translate(54 1.6)"><rect width="29" height="14" rx="4.6" opacity=".38"/><path d="M4.6 0H22v14H4.6A4.6 4.6 0 0 1 0 9.4V4.6A4.6 4.6 0 0 1 4.6 0z"/><rect x="30.4" y="4.6" width="2.2" height="5" rx="1.1" opacity=".5"/></g></g></symbol>
+  </svg>
+
+  <header class="hero field" id="top" data-tone="butter">
+    <svg class="ck ck-1" aria-hidden="true"><use href="#ck9"/></svg>
+    <svg class="ck ck-2" aria-hidden="true"><use href="#ck8"/></svg>
+    <svg class="ck ck-3" aria-hidden="true"><use href="#ck12"/></svg>
+    <svg class="ck ck-4" aria-hidden="true"><use href="#ck7"/></svg>
+    <svg class="ck ck-5" aria-hidden="true"><use href="#ck8"/></svg>
+    <div class="wrap top">
+      <a class="brand" href="../"><img src="icon.webp" alt="" width="40" height="40">GlassCast</a>
+      <nav aria-label="Site">
+        <button class="look-switch" type="button" role="switch" aria-checked="false"><span>Sea Glass</span><span class="look-track" aria-hidden="true"><span class="look-bead"></span></span></button>
+        <a class="wide-only" href="privacy/">Privacy</a>
+        <a href="ko/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
     </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 data-ink><span class="only-material">Material<br>Glass</span><span class="only-sea">Sea<br>Glass</span></h1>
+        <p class="lede" data-ink>GlassCast is a free podcast app for Android phones and Google TV. <span class="only-material">Version 2.7 has a whole new look: flat, bright color, with real glass wherever something floats.</span><span class="only-sea">This is its quiet look: paper pages, the colors of your covers washed across them, and buttons like glass from the beach.</span></p>
+        <div class="actions">
+          <a class="button primary" data-ink href="https://github.com/anixitea/GlassCast-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Android</a>
+          <button class="button" type="button" data-ink data-film><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the video</button>
+        </div>
+        <p class="hint" data-ink>That piece of glass moves. Drag it over anything.</p>
+      </div>
+      <img class="trio" data-ink src="shots/hero.webp" data-sea="shots/sea/hero.webp" alt="GlassCast on three phones: the library, the player and a show’s page, each in the colors of its cover" width="1500" height="1320">
+    </div>
+    <canvas class="lens" aria-hidden="true"></canvas>
+    <div class="lens-grip" aria-hidden="true"></div>
   </header>
 
-  <main class="wrap">
-    <section class="section" id="features">
-      <h2>Built for how you listen.</h2>
-      <p class="intro">I made GlassCast after moving over from an iPhone, because I couldn't find an Android podcast app I actually liked using.</p>
-      <div class="cards">
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/latest.webp" data-sea="/glasscast/shots/sea/latest.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Every new episode, in one list.</h3>
-            <p>Hide what you've played and see what's downloaded.</p>
+  <main>
+    <section class="field glass" id="glass" data-tone="aqua" data-tab="glass">
+      <div class="wrap split">
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <svg class="ck behind" aria-hidden="true"><use href="#ck12"/></svg>
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" data-finish="frosted">
+            <video class="clip frosted" muted loop playsinline preload="none" poster="clips/frosted.webp" data-src="clips/frosted.mp4" width="780" height="1692" aria-label="The library scrolling under GlassCast’s bars, which blur and bend the covers"></video>
+            <video class="clip liquid" muted loop playsinline preload="none" poster="clips/liquid.webp" data-src="clips/liquid.mp4" width="780" height="1692" aria-hidden="true"></video>
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
+        </div>
+        <div class="copy">
+          <h2>It bends what’s behind it.</h2>
+          <p>The tab bar, the mini player and every menu are glass. Scroll, and your covers slide underneath, blurred and bent at the edges. Frosted keeps it soft. Liquid keeps it clear.</p>
+          <div class="segments" role="radiogroup" aria-label="Glass">
+            <button type="button" role="radio" aria-checked="true" data-finish="frosted">Frosted</button>
+            <button type="button" role="radio" aria-checked="false" data-finish="liquid">Liquid</button>
           </div>
-          <img class="phone" src="/glasscast/shots/latest.webp" data-sea="/glasscast/shots/sea/latest.webp" alt="The Latest tab, with new episodes from every show you follow" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Listen your way.</h3>
-            <p>Speed, Skip silence, Boost voices, Skip ads, and a sleep timer that a shake restarts.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/speed.webp" data-sea="/glasscast/shots/sea/speed.webp" alt="The Speed and sound panel with Skip silence and Boost voices" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/discover.webp" data-sea="/glasscast/shots/sea/discover.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Find your next favorite show.</h3>
-            <p>Picks from the genres you love, worked out on your phone.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/discover.webp" data-sea="/glasscast/shots/sea/discover.webp" alt="The Discover tab with picks from your favorite genres" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/show.webp" data-sea="/glasscast/shots/sea/show.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Everything about a show.</h3>
-            <p>Notes, chapters and transcripts, and new episodes that download on Wi-Fi by themselves.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/show.webp" data-sea="/glasscast/shots/sea/show.webp" alt="A show's page, tinted by its cover" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Your library, your way.</h3>
-            <p>Folders for your shows, with covers of your own, the count of new episodes on every cover, and a big or small grid.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="The library of shows you follow" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/icon.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>Make it yours.</h3>
-            <p>Three looks: the original, Sea Glass and Glass. Light or dark, your own accent color, and fifteen app icons.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/settings.webp" data-sea="/glasscast/shots/sea/settings.webp" alt="Settings, with light and dark themes and a custom color" data-sea-alt="Settings, with the original and Sea Glass looks" width="600" height="1252" loading="lazy">
-        </article>
-      </div>
-    </section>
-
-    <section class="glass-look" id="glass">
-      <img class="glow" src="/glasscast/shots/glass/player.webp" alt="" aria-hidden="true">
-      <h2>A third look: Glass.</h2>
-      <p>The tab bar, the mini player and the player's controls turn into real glass that bends what's behind it, with light catching the edges. Apple's layout and colors, set in Inter. Pick Frosted for a soft frost, or Liquid for clearer glass.</p>
-      <div class="glass-finish" aria-hidden="true"><span>Frosted</span><span>Liquid</span></div>
-      <div class="glass-phones">
-        <img class="phone side" src="/glasscast/shots/glass/library.webp" alt="Library in the Glass look, with Continue Listening and a glass tab bar" width="600" height="1252" loading="lazy">
-        <img class="phone" src="/glasscast/shots/glass/player.webp" alt="The player in the Glass look, with glass controls over the cover" width="800" height="1670" loading="lazy">
-        <img class="phone side" src="/glasscast/shots/glass/show.webp" alt="A show's page in the Glass look" width="600" height="1252" loading="lazy">
-      </div>
-    </section>
-
-    <section class="skip" id="skip-ads">
-      <img class="glow" src="/glasscast/shots/speed.webp" data-sea="/glasscast/shots/sea/speed.webp" alt="" aria-hidden="true">
-      <div>
-        <h2>Skips the ads<br>it's heard before.</h2>
-        <p>Turn on Skip ads and GlassCast goes through your downloaded episodes on your phone. When the same ad turns up in another episode or another show, it's marked on the progress line and skipped while you listen, with Undo if it got one wrong.</p>
-        <p class="note">No AI and no account, and nothing is uploaded. The first time a new ad runs, it plays.</p>
-      </div>
-      <div class="skip-demo" aria-hidden="true">
-        <div class="skip-toast"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6L5.6 5.8C4.9 5.3 4 5.8 4 6.6z"/><path d="M12 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6l-7.2-5.4c-.7-.5-1.6 0-1.6.8z"/></svg><span>Ad skipped</span><b>Undo</b></div>
-        <div class="skip-player">
-          <div class="skip-head"><span class="skip-cover"></span><span><strong>Deadline day, explained</strong><small>Box Score</small></span></div>
-          <div class="skip-line">
-            <span class="skip-played"></span>
-            <span class="skip-ad" style="left: 24%; width: 9%"></span>
-            <span class="skip-ad" style="left: 63%; width: 7%"></span>
-            <span class="skip-dot"></span>
-          </div>
-          <div class="skip-times"><span>16:12</span><span>-25:48</span></div>
+          <p class="aside">The bar at the bottom of this page works the same way.</p>
         </div>
       </div>
     </section>
 
-    <section class="free">
-      <img class="pebble amber" src="/glasscast/pebbles/amber.webp" alt="" aria-hidden="true" width="110" height="120" loading="lazy">
-      <img class="glow" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="" aria-hidden="true">
-      <h2>Free. No ads.<br>No account.</h2>
-      <div class="columns">
-        <div>
-          <h3>Your data</h3>
-          <p>What you listen to stays on your phone, and nothing about it is sent to me. If you sign in with Google, your shows, folders, progress and bookmarks follow you to every phone and TV, kept as one file in your own Google Drive. There's no GlassCast server. The <a href="/glasscast/privacy/">privacy policy</a> has the details.</p>
+    <section class="field shows" id="color" data-tone="show" data-tab="color">
+      <div class="wrap split">
+        <div class="copy">
+          <h2>Every show, in its own color.</h2>
+          <p>Open a show and the whole page takes the colors of its cover, down to the buttons and the bar. Pick one.</p>
+          <div class="covers" role="radiogroup" aria-label="Pick a show"></div>
         </div>
-        <div>
-          <h3>Also in GlassCast</h3>
-          <p>Bookmarks with notes, a listening history with your week in numbers, a tag on episodes you've heard before, new episode alerts, downloads for offline listening, Chromecast and Google TV, Android Auto, gPodder and Nextcloud sync, OPML import and export, a home screen widget, a player made for foldables, and its own interface on Google TV.</p>
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <svg class="ck behind" aria-hidden="true"><use href="#ck9"/></svg>
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" id="show-screen">
+            <img src="shots/shows/nine-lives.webp" data-sea="shots/sea/shows/nine-lives.webp" alt="Nine Lives, in the pinks of its cover" width="640" height="1387" loading="lazy">
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
         </div>
       </div>
     </section>
 
-    <section class="install">
-      <img class="pebble lagoon" src="/glasscast/pebbles/lagoon.webp" alt="" aria-hidden="true" width="126" height="132" loading="lazy">
-      <img class="pebble rose" src="/glasscast/pebbles/rose.webp" alt="" aria-hidden="true" width="118" height="126" loading="lazy">
-      <h2>Get GlassCast.</h2>
-      <p class="intro">Download the APK and open it on your phone or Google TV. The app checks for updates itself, so you only need to install it once.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Download for Android
-        </a>
-        <a class="button" href="https://buymeacoffee.com/theglassmaker">Buy me a coffee</a>
+    <section class="field menus" id="menus" data-tone="mint" data-tab="menus">
+      <div class="wrap">
+        <h2>Menus melt out of whatever you touch.</h2>
+        <div class="pair">
+          <figure>
+            <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
+              <svg class="ck behind one" aria-hidden="true"><use href="#ck8"/></svg>
+              <i class="key"></i><i class="key long"></i>
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="clips/menu.webp" data-src="clips/menu.mp4" width="640" height="1387" aria-label="A menu pouring out of the dots on an episode and running back in"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+              </div></div>
+            </div>
+            <figcaption><strong>Tap the dots</strong> and the menu pours out of the button. Close it and it all runs back in.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
+              <svg class="ck behind two" aria-hidden="true"><use href="#ck7"/></svg>
+              <i class="key"></i><i class="key long"></i>
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="clips/fan.webp" data-src="clips/fan.mp4" width="640" height="1387" aria-label="Holding an episode: its choices fan out as drops of glass around the finger"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+              </div></div>
+            </div>
+            <figcaption><strong>Turn on Simple Menu,</strong> hold an episode, and its choices come away around your finger one drop at a time. Slide to one and let go.</figcaption>
+          </figure>
+        </div>
       </div>
-      <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glasscast.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fanixitea%2FGlassCast-for-Android%22%2C%22author%22%3A%22anixitea%22%2C%22name%22%3A%22GlassCast%22%7D"><img src="/glasscast/obtainium.png" alt="Get it on Obtainium" width="161" height="48"></a>
+    </section>
+
+    <section class="field sky" id="sky" data-tone="clear" data-tab="sky">
+      <div class="scenes" aria-hidden="true"></div>
+      <div class="wrap split">
+        <div class="copy">
+          <h2>Rain, shine or lemons.</h2>
+          <p>Put something behind the whole app. There are twelve backgrounds, and one that follows the weather where you are, with rain, snow and lightning that move.</p>
+          <div class="skies" role="radiogroup" aria-label="Pick a background"></div>
+        </div>
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" id="sky-screen">
+            <img src="shots/sky/clear.webp" alt="GlassCast’s library with a blue sky behind it" width="616" height="1336" loading="lazy">
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="field listen" id="features" data-tone="lilac" data-tab="listen">
+      <div class="wrap">
+        <h2>Also, it plays podcasts.</h2>
+        <p class="intro">I made GlassCast after moving over from an iPhone, because I couldn’t find an Android podcast app I actually liked using.</p>
+        <div class="tiles">
+          <article class="tile ads" id="skip-ads">
+            <div class="text">
+              <h3>Skips the ads it’s heard before.</h3>
+              <p>Turn on Skip Ads and GlassCast goes through your downloaded episodes on your phone. When the same ad turns up in another episode or another show, it’s skipped while you listen, with Undo if it got one wrong. No AI, and nothing is uploaded. The first time a new ad runs, it plays.</p>
+            </div>
+            <div class="skip-demo" aria-hidden="true">
+              <div class="skip-toast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6L5.6 5.8C4.9 5.3 4 5.8 4 6.6z"/><path d="M12 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6l-7.2-5.4c-.7-.5-1.6 0-1.6.8z"/></svg><span>Ad skipped</span><b>Undo</b></div>
+              <div class="skip-player">
+                <div class="skip-head"><img src="shots/covers/nine-lives.webp" alt="" width="60" height="60" loading="lazy"><span><strong>The Cat Who Took the Train</strong><small>Nine Lives</small></span></div>
+                <div class="skip-line">
+                  <span class="skip-played"></span>
+                  <span class="skip-ad" style="left: 24%; width: 9%"></span>
+                  <span class="skip-ad" style="left: 63%; width: 7%"></span>
+                  <span class="skip-dot"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile read">
+            <div class="text">
+              <h3>Read along.</h3>
+              <p>Every word lights up as it’s said, and a tap on any line plays from there. If a show has no transcript, GlassCast can make one with your own key, and the next listener gets it free.</p>
+            </div>
+            <p class="lines" aria-hidden="true"><span>Every harbor has</span> <span>a box of lost things.</span> <span>We asked to look</span> <span>inside one.</span></p>
+          </article>
+
+          <article class="tile history">
+            <div class="text">
+              <h3>Your week, in color.</h3>
+              <p>History fills a tube for each day with the colors of what you played. Tap a day to see just that one.</p>
+            </div>
+            <div class="tubes" aria-hidden="true"></div>
+          </article>
+
+          <article class="tile latest">
+            <div class="text">
+              <h3>Every new episode, in one list.</h3>
+              <p>Swipe left to download one, or right to mark it played.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="clips/swipe.webp" data-src="clips/swipe.mp4" width="616" height="1336" aria-label="Swiping an episode in Latest"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="tile speed">
+            <div class="text">
+              <h3>Fast, slow or off to sleep.</h3>
+              <p>Slide to the speed you like, skip silence, boost quiet voices, and set a sleep timer that a shake restarts.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <img src="shots/speed.webp" data-sea="shots/sea/speed.webp" alt="Speed and sound, with a ruler to slide and switches for Skip Silence and Boost Voices" width="640" height="1387" loading="lazy">
+                <div class="bar light"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="tile library">
+            <div class="text">
+              <h3>A library you can arrange.</h3>
+              <p>Folders for your shows, with covers of your own, the count of new episodes on every cover, and a big or small grid.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <img src="shots/library.webp" data-sea="shots/sea/library.webp" alt="The library, with Continue Listening above the covers" width="640" height="1387" loading="lazy">
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="field tv" id="tv" data-tone="night" data-tab="tv">
+      <div class="wrap">
+        <h2>On the TV, too.</h2>
+        <p class="intro">The same app installs on Google TV, where it has its own interface made for the remote. Sign in by scanning a code with your phone, and the TV picks up where you left off.</p>
+        <div class="set">
+          <img src="shots/tv.webp" alt="GlassCast on a TV, with a sunset behind the library and a glass bar down the side" width="1600" height="900" loading="lazy">
+        </div>
+        <i class="foot" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="field looks" id="looks" data-tone="peach">
+      <div class="wrap">
+        <h2>Three looks, nineteen icons.</h2>
+        <p class="intro">Material Glass is the new one. The Original keeps it flat and simple. In Sea Glass the pages are paper and the buttons are pieces of frosted glass, and the switch at the top turns this page into it.</p>
+        <div class="three">
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="shots/look-original.webp" alt="The library in the Original look" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>Original</figcaption></figure>
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="shots/look-material.webp" alt="The library in Material Glass" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>Material Glass</figcaption></figure>
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="shots/look-sea.webp" alt="The library in Sea Glass" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>Sea Glass</figcaption></figure>
+        </div>
+        <div class="icons" role="img" aria-label="GlassCast’s nineteen app icons"></div>
+      </div>
+    </section>
+
+    <section class="field free" id="free" data-tone="purple">
+      <div class="under" aria-hidden="true"><svg class="ck ck-8"><use href="#ck9"/></svg></div>
+      <img class="pebble amber" src="pebbles/amber.webp" alt="" aria-hidden="true" width="110" height="120" loading="lazy">
+      <div class="wrap">
+        <h2>Free. No ads. No account.</h2>
+        <div class="columns">
+          <div>
+            <h3>Your data</h3>
+            <p>What you listen to stays on your phone, with no analytics and no tracking. If you sign in with Google, your shows, progress, bookmarks and history follow you to every phone and TV, kept as one file in your own Google Drive. The one server I run holds the transcripts listeners share. When you open one, it’s asked for that episode, and it isn’t told who’s asking. The <a href="privacy/">privacy policy</a> has the details.</p>
+          </div>
+          <div>
+            <h3>Also in GlassCast</h3>
+            <p>Bookmarks with notes, chapters, a tag on episodes you’ve heard before, suggestions worked out on your phone, new episode alerts, downloads that arrive by themselves on Wi-Fi, Chromecast, Android Auto, gPodder and Nextcloud sync, OPML import and export, a home screen widget, and a player made for foldables.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="field install" id="get" data-tone="butter">
+      <div class="under" aria-hidden="true"><svg class="ck ck-6"><use href="#ck9"/></svg><svg class="ck ck-7"><use href="#ck8"/></svg></div>
+      <img class="pebble lagoon" src="pebbles/lagoon.webp" alt="" aria-hidden="true" width="126" height="132" loading="lazy">
+      <img class="pebble rose" src="pebbles/rose.webp" alt="" aria-hidden="true" width="118" height="126" loading="lazy">
+      <div class="wrap">
+        <img class="big-icon" src="shots/icon-material.webp" data-sea="shots/icon-sea.webp" alt="" width="144" height="144" loading="lazy">
+        <h2>Get GlassCast.</h2>
+        <p class="intro">Download the APK and open it on your phone or Google TV. The app checks for updates itself, so you only need to install it once.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Android</a>
+          <a class="button" href="https://buymeacoffee.com/theglassmaker">Buy me a coffee</a>
+        </div>
+        <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glasscast.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fanixitea%2FGlassCast-for-Android%22%2C%22author%22%3A%22anixitea%22%2C%22name%22%3A%22GlassCast%22%7D"><img src="obtainium.png" alt="Get it on Obtainium" width="161" height="48"></a>
+        <p class="contact">Questions, bugs or ideas? Find me on X at <a href="https://x.com/thegIassmaker" rel="me" aria-label="theglassmaker on X">@thegIassmaker</a>.</p>
+        <footer>
+          <p><a href="privacy/">Privacy</a><a href="https://github.com/anixitea/GlassCast-for-Android">GitHub</a><a href="ko/" lang="ko">한국어</a><a href="../">theglassmaker</a></p>
+          <p class="small">The shows in these pictures are made up.</p>
+        </footer>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <a href="/glasscast/privacy/">Privacy</a><span class="dot">·</span><a href="https://github.com/anixitea/GlassCast-for-Android">GitHub</a><span class="dot">·</span><a href="/glasscast/ko/" lang="ko">한국어</a><span class="dot">·</span><a href="/">theglassmaker</a>
-  </footer>
-
-  <div class="mini" id="mini">
-    <div class="mini-shadow" aria-hidden="true"></div>
-    <div class="mini-bg" aria-hidden="true"></div>
-    <a class="mini-card" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest" aria-label="Download GlassCast for Android">
-      <span class="mini-row">
-        <span class="mini-text">
-          <span class="mini-title latin">GlassCast</span>
-          <span class="mini-sub">A free podcast app for Android</span>
-          <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
+  <div class="dock" id="dock" data-tone="butter">
+    <div class="mini">
+      <div class="mini-shadow" aria-hidden="true"></div>
+      <div class="mini-bg" aria-hidden="true"></div>
+      <a class="mini-card" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest" aria-label="Download GlassCast for Android">
+        <span class="mini-row">
+          <span class="mini-text">
+            <span class="mini-title">GlassCast 2.7</span>
+            <span class="mini-sub">Free for Android</span>
+            <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
+          </span>
+          <span class="mini-button" aria-hidden="true"><svg><use href="#i-down"/></svg></span>
         </span>
-        <span class="mini-button" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
-      </span>
-    </a>
-    <img class="mini-art" src="/glasscast/icon.webp" alt="" width="48" height="48">
-    <svg class="mini-ring" aria-hidden="true"><path class="track"/><path class="arc"/></svg>
-    <button class="mini-bubble" type="button" aria-label="Show the download" hidden></button>
+      </a>
+      <img class="mini-art" src="icon.webp" alt="" width="46" height="46">
+      <svg class="mini-ring" aria-hidden="true"><path class="track"/><path class="arc"/></svg>
+      <button class="mini-bubble" type="button" aria-label="Show the download" hidden></button>
+    </div>
+    <nav class="tabs" aria-label="On this page">
+      <span class="tabs-bg" aria-hidden="true"></span>
+      <span class="lit" aria-hidden="true"></span>
+      <a href="#glass" data-tab="glass"><svg aria-hidden="true"><use href="#i-glass"/></svg><span>Glass</span></a>
+      <a href="#color" data-tab="color"><svg aria-hidden="true"><use href="#i-color"/></svg><span>Color</span></a>
+      <a href="#menus" data-tab="menus"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menus</span></a>
+      <a href="#sky" data-tab="sky"><svg aria-hidden="true"><use href="#i-sky"/></svg><span>Weather</span></a>
+      <a href="#features" data-tab="listen"><svg aria-hidden="true"><use href="#i-ear"/></svg><span>Listen</span></a>
+      <a href="#tv" data-tab="tv"><svg aria-hidden="true"><use href="#i-tv"/></svg><span>TV</span></a>
+    </nav>
   </div>
-  <script src="/glasscast/sea.js" defer></script>
-  <script src="/glasscast/mini.js" defer></script>
+
+  <dialog class="film" aria-label="GlassCast 2.7, the video">
+    <button class="film-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video controls playsinline preload="none" poster="clips/film.webp" width="1080" height="1350"></video>
+  </dialog>
+
+  <script src="look.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="dock.js" defer></script>
 </body>
 </html>

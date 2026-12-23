@@ -3,226 +3,366 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GlassCast: 팟캐스트마다, 그만의 색으로</title>
-  <meta name="description" content="GlassCast는 안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱이에요. 플레이어가 커버의 색을 입어요. 광고도, 가입도 없어요.">
-  <meta name="theme-color" content="#0e0d11">
-  <link rel="icon" href="/favicon.png">
+  <title>GlassCast: 머티리얼 글라스로 만든 팟캐스트 앱</title>
+  <meta name="description" content="GlassCast는 안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱이에요. 평평하고 밝은 색, 그리고 화면 위에 떠 있는 건 모두 진짜 유리. 광고도, 가입도 없어요.">
+  <meta name="theme-color" content="#fbe28c">
+  <link rel="icon" href="../../favicon.png">
   <link rel="alternate" hreflang="en" href="https://anixitea.github.io/glasscast/">
   <link rel="alternate" hreflang="ko" href="https://anixitea.github.io/glasscast/ko/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://anixitea.github.io/glasscast/ko/">
-  <meta property="og:title" content="GlassCast: 팟캐스트마다, 그만의 색으로">
-  <meta property="og:description" content="안드로이드용 무료 팟캐스트 앱. 광고도, 가입도 없어요.">
+  <meta property="og:title" content="GlassCast: 머티리얼 글라스로 만든 팟캐스트 앱">
+  <meta property="og:description" content="안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱. 광고도, 가입도 없어요.">
   <meta property="og:image" content="https://anixitea.github.io/glasscast/og-ko.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="twitter:site" content="@thegIassmaker">
+  <meta name="twitter:creator" content="@thegIassmaker">
+  <link rel="preload" href="../fonts/display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/glasscast/campaign.css">
-  <link rel="stylesheet" href="/glasscast/sea.css">
+  <link rel="stylesheet" href="../glasscast.css">
+  <link rel="stylesheet" href="../sea.css">
   <script>
     // The look picked on an earlier visit (or ?look=sea in the address), set
-    // before the first paint so the page doesn't flash dark first. sea.js does
-    // the rest.
+    // before the first paint so the page doesn't change under you. look.js
+    // does the rest.
     (function () {
-      var page = document.documentElement, asked = /[?&]look=(sea|original)\b/.exec(location.search), sea = false;
+      var page = document.documentElement, asked = /[?&]look=(sea|material|original)\b/.exec(location.search), look = null;
+      page.classList.add("js");
       try {
         if (asked) localStorage.setItem("glasscast-look", asked[1]);
-        sea = (asked ? asked[1] : localStorage.getItem("glasscast-look")) === "sea";
+        look = asked ? asked[1] : localStorage.getItem("glasscast-look");
       } catch (e) {
-        sea = !!asked && asked[1] === "sea";
+        look = asked && asked[1];
       }
-      if (!sea) return;
-      page.dataset.look = "sea";
-      var font = document.createElement("link");
-      font.rel = "stylesheet";
-      font.href = "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap";
-      font.setAttribute("data-sea-font", "");
-      document.head.appendChild(font);
+      if (look === "sea") page.dataset.look = "sea";
     })();
   </script>
 </head>
 <body class="ko">
-  <header class="hero">
-    <img class="glow" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="" aria-hidden="true">
-    <div class="wrap">
-      <div class="top">
-        <a class="brand latin" href="/"><img src="/glasscast/icon.webp" alt="">GlassCast</a>
-        <nav aria-label="사이트">
-          <button class="look-switch" type="button" role="switch" aria-checked="false"><span>씨글라스</span><span class="look-track" aria-hidden="true"><span class="look-bead"></span></span></button>
-          <a class="wide-only" href="/glasscast/privacy/">개인정보 처리방침</a>
-          <a class="latin" href="/glasscast/" lang="en" hreflang="en">English</a>
-        </nav>
-      </div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>팟캐스트마다,<br>그만의 색으로.</h1>
-          <p class="lede">안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱. 지금 듣는 에피소드의 커버에서 플레이어가 색을 가져와요. 광고도, 가입도 없어요.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              안드로이드용 다운로드
-            </a>
-            <a class="button" href="#features">기능 살펴보기</a>
-          </div>
-        </div>
-        <div class="hero-phone">
-          <img class="pebble lilac" src="/glasscast/pebbles/lilac.webp" alt="" aria-hidden="true" width="148" height="150" loading="lazy">
-          <img class="pebble mint" src="/glasscast/pebbles/mint.webp" alt="" aria-hidden="true" width="104" height="114" loading="lazy">
-          <img class="phone" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="커버 색을 입은 GlassCast 플레이어" width="800" height="1670">
-        </div>
-      </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ck7" viewBox="0 0 100 100"><path d="M100 50C100 51.87 99.6 53.74 98.89 55.51C98.18 57.28 97.17 58.95 96.07 60.52C94.98 62.08 93.82 63.54 92.78 64.97C91.74 66.4 90.83 67.82 90.11 69.32C89.39 70.82 88.85 72.41 88.37 74.11C87.9 75.82 87.49 77.64 86.95 79.47C86.41 81.29 85.73 83.13 84.79 84.79C83.85 86.45 82.64 87.93 81.17 89.09C79.71 90.26 78 91.11 76.17 91.66C74.35 92.21 72.41 92.46 70.5 92.58C68.6 92.7 66.74 92.7 64.97 92.78C63.2 92.86 61.53 93.03 59.91 93.4C58.28 93.77 56.7 94.34 55.07 95.04C53.45 95.73 51.77 96.54 50 97.26C48.23 97.98 46.38 98.59 44.49 98.89C42.61 99.19 40.7 99.16 38.87 98.75C37.05 98.33 35.32 97.52 33.75 96.44C32.18 95.35 30.78 93.99 29.5 92.58C28.21 91.17 27.05 89.71 25.89 88.37C24.72 87.04 23.55 85.84 22.24 84.81C20.94 83.77 19.51 82.89 17.95 82.05C16.4 81.21 14.71 80.4 13.05 79.47C11.39 78.53 9.75 77.46 8.34 76.17C6.93 74.89 5.76 73.38 4.95 71.69C4.14 70.01 3.69 68.15 3.56 66.25C3.43 64.34 3.62 62.4 3.93 60.52C4.23 58.63 4.65 56.82 4.96 55.07C5.28 53.33 5.48 51.66 5.48 50C5.48 48.34 5.28 46.67 4.96 44.93C4.65 43.18 4.23 41.37 3.93 39.48C3.62 37.6 3.43 35.66 3.56 33.75C3.69 31.85 4.14 29.99 4.95 28.31C5.76 26.62 6.93 25.11 8.34 23.83C9.75 22.54 11.39 21.47 13.05 20.53C14.71 19.6 16.4 18.79 17.95 17.95C19.51 17.11 20.94 16.23 22.24 15.19C23.55 14.16 24.72 12.96 25.89 11.63C27.05 10.29 28.21 8.83 29.5 7.42C30.78 6.01 32.18 4.65 33.75 3.56C35.32 2.48 37.05 1.67 38.87 1.25C40.7 0.84 42.61 0.81 44.49 1.11C46.38 1.41 48.23 2.02 50 2.74C51.77 3.46 53.45 4.27 55.07 4.96C56.7 5.66 58.28 6.23 59.91 6.6C61.53 6.97 63.2 7.14 64.97 7.22C66.74 7.3 68.6 7.3 70.5 7.42C72.41 7.54 74.35 7.79 76.17 8.34C78 8.89 79.71 9.74 81.17 10.91C82.64 12.07 83.85 13.55 84.79 15.21C85.73 16.87 86.41 18.71 86.95 20.53C87.49 22.36 87.9 24.18 88.37 25.89C88.85 27.59 89.39 29.18 90.11 30.68C90.83 32.18 91.74 33.6 92.78 35.03C93.82 36.46 94.98 37.92 96.07 39.48C97.17 41.05 98.18 42.72 98.89 44.49C99.6 46.26 100 48.13 100 50Z"/></symbol>
+    <symbol id="ck8" viewBox="0 0 100 100"><path d="M100 50C100 51.64 99.64 53.27 99 54.83C98.36 56.38 97.45 57.86 96.48 59.25C95.51 60.63 94.48 61.94 93.59 63.22C92.69 64.51 91.94 65.79 91.38 67.14C90.82 68.49 90.45 69.93 90.17 71.47C89.89 73.01 89.7 74.66 89.41 76.33C89.11 78 88.71 79.68 88.06 81.24C87.41 82.79 86.51 84.2 85.36 85.36C84.2 86.51 82.79 87.41 81.24 88.06C79.68 88.71 78 89.11 76.33 89.41C74.66 89.7 73.01 89.89 71.47 90.17C69.93 90.45 68.49 90.82 67.14 91.38C65.79 91.94 64.51 92.69 63.22 93.59C61.94 94.48 60.63 95.51 59.25 96.48C57.86 97.45 56.38 98.36 54.83 99C53.27 99.64 51.64 100 50 100C48.36 100 46.73 99.64 45.17 99C43.62 98.36 42.14 97.45 40.75 96.48C39.37 95.51 38.06 94.48 36.78 93.59C35.49 92.69 34.21 91.94 32.86 91.38C31.51 90.82 30.07 90.45 28.53 90.17C26.99 89.89 25.34 89.7 23.67 89.41C22 89.11 20.32 88.71 18.76 88.06C17.21 87.41 15.8 86.51 14.64 85.36C13.49 84.2 12.59 82.79 11.94 81.24C11.29 79.68 10.89 78 10.59 76.33C10.3 74.66 10.11 73.01 9.83 71.47C9.55 69.93 9.18 68.49 8.62 67.14C8.06 65.79 7.31 64.51 6.41 63.22C5.52 61.94 4.49 60.63 3.52 59.25C2.55 57.86 1.64 56.38 1 54.83C0.36 53.27 0 51.64 0 50C-0 48.36 0.36 46.73 1 45.17C1.64 43.62 2.55 42.14 3.52 40.75C4.49 39.37 5.52 38.06 6.41 36.78C7.31 35.49 8.06 34.21 8.62 32.86C9.18 31.51 9.55 30.07 9.83 28.53C10.11 26.99 10.3 25.34 10.59 23.67C10.89 22 11.29 20.32 11.94 18.76C12.59 17.21 13.49 15.8 14.64 14.64C15.8 13.49 17.21 12.59 18.76 11.94C20.32 11.29 22 10.89 23.67 10.59C25.34 10.3 26.99 10.11 28.53 9.83C30.07 9.55 31.51 9.18 32.86 8.62C34.21 8.06 35.49 7.31 36.78 6.41C38.06 5.52 39.37 4.49 40.75 3.52C42.14 2.55 43.62 1.64 45.17 1C46.73 0.36 48.36 0 50 0C51.64 -0 53.27 0.36 54.83 1C56.38 1.64 57.86 2.55 59.25 3.52C60.63 4.49 61.94 5.52 63.22 6.41C64.51 7.31 65.79 8.06 67.14 8.62C68.49 9.18 69.93 9.55 71.47 9.83C73.01 10.11 74.66 10.3 76.33 10.59C78 10.89 79.68 11.29 81.24 11.94C82.79 12.59 84.2 13.49 85.36 14.64C86.51 15.8 87.41 17.21 88.06 18.76C88.71 20.32 89.11 22 89.41 23.67C89.7 25.34 89.89 26.99 90.17 28.53C90.45 30.07 90.82 31.51 91.38 32.86C91.94 34.21 92.69 35.49 93.59 36.78C94.48 38.06 95.51 39.37 96.48 40.75C97.45 42.14 98.36 43.62 99 45.17C99.64 46.73 100 48.36 100 50Z"/></symbol>
+    <symbol id="ck9" viewBox="0 0 100 100"><path d="M100 50C100 51.45 99.7 52.91 99.17 54.3C98.64 55.7 97.88 57.03 97.07 58.3C96.27 59.57 95.41 60.78 94.67 61.97C93.93 63.16 93.31 64.35 92.85 65.6C92.4 66.84 92.11 68.15 91.91 69.54C91.71 70.94 91.59 72.41 91.4 73.9C91.2 75.39 90.92 76.9 90.43 78.31C89.94 79.72 89.24 81.03 88.3 82.14C87.37 83.25 86.2 84.17 84.9 84.9C83.6 85.63 82.16 86.17 80.73 86.62C79.29 87.07 77.86 87.44 76.53 87.88C75.19 88.32 73.95 88.83 72.8 89.49C71.65 90.16 70.59 90.98 69.54 91.91C68.5 92.85 67.46 93.9 66.35 94.92C65.24 95.93 64.06 96.91 62.77 97.67C61.49 98.44 60.11 98.99 58.68 99.24C57.25 99.49 55.77 99.45 54.3 99.17C52.84 98.89 51.39 98.38 50 97.8C48.61 97.23 47.27 96.59 45.97 96.07C44.66 95.55 43.39 95.14 42.08 94.91C40.77 94.68 39.44 94.63 38.03 94.67C36.63 94.72 35.15 94.85 33.65 94.92C32.15 94.98 30.61 94.97 29.14 94.73C27.67 94.49 26.26 94.03 25 93.3C23.74 92.57 22.63 91.59 21.69 90.43C20.75 89.27 19.97 87.95 19.27 86.62C18.58 85.28 17.96 83.94 17.3 82.7C16.64 81.46 15.92 80.33 15.07 79.31C14.21 78.3 13.22 77.39 12.12 76.53C11.01 75.66 9.8 74.82 8.6 73.9C7.41 72.98 6.24 71.99 5.27 70.86C4.29 69.73 3.51 68.47 3.02 67.1C2.52 65.73 2.3 64.27 2.33 62.77C2.35 61.28 2.6 59.77 2.93 58.3C3.25 56.83 3.64 55.41 3.93 54.03C4.22 52.66 4.4 51.33 4.4 50C4.4 48.67 4.22 47.34 3.93 45.97C3.64 44.59 3.25 43.17 2.93 41.7C2.6 40.23 2.35 38.72 2.33 37.23C2.3 35.73 2.52 34.27 3.02 32.9C3.51 31.53 4.29 30.27 5.27 29.14C6.24 28.01 7.41 27.02 8.6 26.1C9.8 25.18 11.01 24.34 12.12 23.47C13.22 22.61 14.21 21.7 15.07 20.69C15.92 19.67 16.64 18.54 17.3 17.3C17.96 16.06 18.58 14.72 19.27 13.38C19.97 12.05 20.75 10.73 21.69 9.57C22.63 8.41 23.74 7.43 25 6.7C26.26 5.97 27.67 5.51 29.14 5.27C30.61 5.03 32.15 5.02 33.65 5.08C35.15 5.15 36.63 5.28 38.03 5.33C39.44 5.37 40.77 5.32 42.08 5.09C43.39 4.86 44.66 4.45 45.97 3.93C47.27 3.41 48.61 2.77 50 2.2C51.39 1.62 52.84 1.11 54.3 0.83C55.77 0.55 57.25 0.51 58.68 0.76C60.11 1.01 61.49 1.56 62.77 2.33C64.06 3.09 65.24 4.07 66.35 5.08C67.46 6.1 68.5 7.15 69.54 8.09C70.59 9.02 71.65 9.84 72.8 10.51C73.95 11.17 75.19 11.68 76.53 12.12C77.86 12.56 79.29 12.93 80.73 13.38C82.16 13.83 83.6 14.37 84.9 15.1C86.2 15.83 87.37 16.75 88.3 17.86C89.24 18.97 89.94 20.28 90.43 21.69C90.92 23.1 91.2 24.61 91.4 26.1C91.59 27.59 91.71 29.06 91.91 30.46C92.11 31.85 92.4 33.16 92.85 34.4C93.31 35.65 93.93 36.84 94.67 38.03C95.41 39.22 96.27 40.43 97.07 41.7C97.88 42.97 98.64 44.3 99.17 45.7C99.7 47.09 100 48.55 100 50Z"/></symbol>
+    <symbol id="ck12" viewBox="0 0 100 100"><path d="M100 50C100 51.09 99.79 52.18 99.41 53.24C99.04 54.3 98.51 55.32 97.94 56.31C97.38 57.3 96.79 58.26 96.29 59.21C95.79 60.16 95.38 61.11 95.12 62.09C94.86 63.07 94.73 64.1 94.69 65.17C94.65 66.24 94.68 67.37 94.68 68.51C94.67 69.64 94.62 70.8 94.41 71.9C94.21 73 93.85 74.06 93.3 75C92.76 75.94 92.03 76.78 91.17 77.51C90.32 78.24 89.35 78.86 88.36 79.44C87.38 80.01 86.39 80.54 85.48 81.12C84.57 81.69 83.75 82.31 83.03 83.03C82.31 83.75 81.69 84.57 81.12 85.48C80.54 86.39 80.01 87.38 79.44 88.36C78.86 89.35 78.24 90.32 77.51 91.17C76.78 92.03 75.94 92.76 75 93.3C74.06 93.85 73 94.21 71.9 94.41C70.8 94.62 69.64 94.67 68.51 94.68C67.37 94.68 66.24 94.65 65.17 94.69C64.1 94.73 63.07 94.86 62.09 95.12C61.11 95.38 60.16 95.79 59.21 96.29C58.26 96.79 57.3 97.38 56.31 97.94C55.32 98.51 54.3 99.04 53.24 99.41C52.18 99.79 51.09 100 50 100C48.91 100 47.82 99.79 46.76 99.41C45.7 99.04 44.68 98.51 43.69 97.94C42.7 97.38 41.74 96.79 40.79 96.29C39.84 95.79 38.89 95.38 37.91 95.12C36.93 94.86 35.9 94.73 34.83 94.69C33.76 94.65 32.63 94.68 31.49 94.68C30.36 94.67 29.2 94.62 28.1 94.41C27 94.21 25.94 93.85 25 93.3C24.06 92.76 23.22 92.03 22.49 91.17C21.76 90.32 21.14 89.35 20.56 88.36C19.99 87.38 19.46 86.39 18.88 85.48C18.31 84.57 17.69 83.75 16.97 83.03C16.25 82.31 15.43 81.69 14.52 81.12C13.61 80.54 12.62 80.01 11.64 79.44C10.65 78.86 9.68 78.24 8.83 77.51C7.97 76.78 7.24 75.94 6.7 75C6.15 74.06 5.79 73 5.59 71.9C5.38 70.8 5.33 69.64 5.32 68.51C5.32 67.37 5.35 66.24 5.31 65.17C5.27 64.1 5.14 63.07 4.88 62.09C4.62 61.11 4.21 60.16 3.71 59.21C3.21 58.26 2.62 57.3 2.06 56.31C1.49 55.32 0.96 54.3 0.59 53.24C0.21 52.18 0 51.09 0 50C-0 48.91 0.21 47.82 0.59 46.76C0.96 45.7 1.49 44.68 2.06 43.69C2.62 42.7 3.21 41.74 3.71 40.79C4.21 39.84 4.62 38.89 4.88 37.91C5.14 36.93 5.27 35.9 5.31 34.83C5.35 33.76 5.32 32.63 5.32 31.49C5.33 30.36 5.38 29.2 5.59 28.1C5.79 27 6.15 25.94 6.7 25C7.24 24.06 7.97 23.22 8.83 22.49C9.68 21.76 10.65 21.14 11.64 20.56C12.62 19.99 13.61 19.46 14.52 18.88C15.43 18.31 16.25 17.69 16.97 16.97C17.69 16.25 18.31 15.43 18.88 14.52C19.46 13.61 19.99 12.62 20.56 11.64C21.14 10.65 21.76 9.68 22.49 8.83C23.22 7.97 24.06 7.24 25 6.7C25.94 6.15 27 5.79 28.1 5.59C29.2 5.38 30.36 5.33 31.49 5.32C32.63 5.32 33.76 5.35 34.83 5.31C35.9 5.27 36.93 5.14 37.91 4.88C38.89 4.62 39.84 4.21 40.79 3.71C41.74 3.21 42.7 2.62 43.69 2.06C44.68 1.49 45.7 0.96 46.76 0.59C47.82 0.21 48.91 0 50 0C51.09 -0 52.18 0.21 53.24 0.59C54.3 0.96 55.32 1.49 56.31 2.06C57.3 2.62 58.26 3.21 59.21 3.71C60.16 4.21 61.11 4.62 62.09 4.88C63.07 5.14 64.1 5.27 65.17 5.31C66.24 5.35 67.37 5.32 68.51 5.32C69.64 5.33 70.8 5.38 71.9 5.59C73 5.79 74.06 6.15 75 6.7C75.94 7.24 76.78 7.97 77.51 8.83C78.24 9.68 78.86 10.65 79.44 11.64C80.01 12.62 80.54 13.61 81.12 14.52C81.69 15.43 82.31 16.25 83.03 16.97C83.75 17.69 84.57 18.31 85.48 18.88C86.39 19.46 87.38 19.99 88.36 20.56C89.35 21.14 90.32 21.76 91.17 22.49C92.03 23.22 92.76 24.06 93.3 25C93.85 25.94 94.21 27 94.41 28.1C94.62 29.2 94.67 30.36 94.68 31.49C94.68 32.63 94.65 33.76 94.69 34.83C94.73 35.9 94.86 36.93 95.12 37.91C95.38 38.89 95.79 39.84 96.29 40.79C96.79 41.74 97.38 42.7 97.94 43.69C98.51 44.68 99.04 45.7 99.41 46.76C99.79 47.82 100 48.91 100 50Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.7c0-1.2 1.3-1.9 2.3-1.3l9.2 6.1c.9.6.9 2 0 2.6l-9.2 6.1c-1 .7-2.3 0-2.3-1.2z"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c1.5 0 2.2 1.3 3.5 1.8s2.8.1 3.7 1.2.4 2.5 1 3.7 1.9 2 1.6 3.4-1.7 1.8-2.4 3-.5 2.7-1.8 3.3-2.5-.2-3.8.2S11.5 21.4 10.1 21.1s-1.9-1.7-3.1-2.3-2.7-.4-3.4-1.6.1-2.5-.3-3.8S2 11 2.3 9.7s1.7-1.8 2.3-3 .3-2.7 1.5-3.3 2.6.2 3.9-.2 1-.6 2-.6z"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a9 9 0 0 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.3-.5-.8-.5-1.3 0-1 .9-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3zM6.8 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.7-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.7 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.2" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="18.8" cy="12" r="2.3"/></g></symbol>
+    <symbol id="i-sky" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 19.5A5.2 5.2 0 0 1 6.3 9.2a6.2 6.2 0 0 1 11.7 1.3h.3a4.5 4.5 0 0 1 0 9z"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5v5.2A3.3 3.3 0 0 0 6.8 20.5h.7c.8 0 1.5-.7 1.5-1.5v-4.5c0-.8-.7-1.5-1.5-1.5h-2v-1a6.5 6.5 0 0 1 13 0v1h-2c-.8 0-1.5.7-1.5 1.5V19c0 .8.7 1.5 1.5 1.5h.7a3.3 3.3 0 0 0 3.3-3.3V12A8.5 8.5 0 0 0 12 3.5z"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2.5" y="4.5" width="19" height="12.5" rx="3.2"/><rect x="8" y="18.7" width="8" height="1.9" rx=".95"/></g></symbol>
+    <symbol id="i-bars" viewBox="0 0 92 18"><g fill="currentColor"><g transform="translate(0 2)"><rect y="9" width="3.4" height="5" rx="1.1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1.1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1.1"/><rect x="15" width="3.4" height="14" rx="1.1"/></g><g transform="translate(27 1.4)"><path d="M10 14.6l2.9-3.5a4.6 4.6 0 0 0-5.8 0zM4.6 8.1l1.6 1.9a6 6 0 0 1 7.6 0l1.6-1.9a8.5 8.5 0 0 0-10.8 0zM1 3.8l1.6 1.9a11.6 11.6 0 0 1 14.8 0L19 3.8a14.1 14.1 0 0 0-18 0z"/></g><g transform="translate(54 1.6)"><rect width="29" height="14" rx="4.6" opacity=".38"/><path d="M4.6 0H22v14H4.6A4.6 4.6 0 0 1 0 9.4V4.6A4.6 4.6 0 0 1 4.6 0z"/><rect x="30.4" y="4.6" width="2.2" height="5" rx="1.1" opacity=".5"/></g></g></symbol>
+  </svg>
+
+  <header class="hero field" id="top" data-tone="butter">
+    <svg class="ck ck-1" aria-hidden="true"><use href="#ck9"/></svg>
+    <svg class="ck ck-2" aria-hidden="true"><use href="#ck8"/></svg>
+    <svg class="ck ck-3" aria-hidden="true"><use href="#ck12"/></svg>
+    <svg class="ck ck-4" aria-hidden="true"><use href="#ck7"/></svg>
+    <svg class="ck ck-5" aria-hidden="true"><use href="#ck8"/></svg>
+    <div class="wrap top">
+      <a class="brand" href="../../"><img src="../icon.webp" alt="" width="40" height="40">GlassCast</a>
+      <nav aria-label="사이트">
+        <button class="look-switch" type="button" role="switch" aria-checked="false"><span>씨글라스</span><span class="look-track" aria-hidden="true"><span class="look-bead"></span></span></button>
+        <a class="wide-only" href="../privacy/">개인정보 처리방침</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
     </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 data-ink><span class="only-material">머티리얼<br>글라스</span><span class="only-sea">씨<br>글라스</span></h1>
+        <p class="lede" data-ink>GlassCast는 안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱이에요. <span class="only-material">2.7에서 모습이 완전히 달라졌어요. 색은 평평하고 밝게, 화면 위에 떠 있는 건 모두 진짜 유리로요.</span><span class="only-sea">조용한 모습은 이래요. 종이 같은 화면에 커버의 색이 은은하게 번지고, 버튼은 바닷가에서 주운 유리 조각 같아요.</span></p>
+        <div class="actions">
+          <a class="button primary" data-ink href="https://github.com/anixitea/GlassCast-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>안드로이드용 다운로드</a>
+          <button class="button" type="button" data-ink data-film><svg aria-hidden="true"><use href="#i-play"/></svg>영상 보기</button>
+        </div>
+        <p class="hint" data-ink>이 유리 조각은 움직여요. 끌어서 아무 데나 올려 보세요.</p>
+      </div>
+      <img class="trio" data-ink src="../shots/hero.webp" data-sea="../shots/sea/hero.webp" alt="휴대폰 세 대에 띄운 GlassCast. 보관함, 플레이어, 프로그램 화면이 저마다 커버의 색을 입고 있어요" width="1500" height="1320">
+    </div>
+    <canvas class="lens" aria-hidden="true"></canvas>
+    <div class="lens-grip" aria-hidden="true"></div>
   </header>
 
-  <main class="wrap">
-    <section class="section" id="features">
-      <h2>듣는 방식에 맞춰 만들었어요.</h2>
-      <p class="intro">아이폰에서 안드로이드로 옮긴 뒤, 마음에 드는 팟캐스트 앱을 찾지 못해 직접 만들었어요.</p>
-      <div class="cards">
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/latest.webp" data-sea="/glasscast/shots/sea/latest.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>새 에피소드를 한 목록에.</h3>
-            <p>들은 에피소드는 숨기고, 다운로드한 에피소드는 한눈에.</p>
+  <main>
+    <section class="field glass" id="glass" data-tone="aqua" data-tab="glass">
+      <div class="wrap split">
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <svg class="ck behind" aria-hidden="true"><use href="#ck12"/></svg>
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" data-finish="frosted">
+            <video class="clip frosted" muted loop playsinline preload="none" poster="../clips/frosted.webp" data-src="../clips/frosted.mp4" width="780" height="1692" aria-label="보관함이 GlassCast의 바 아래로 지나가면서 커버가 흐려지고 휘어요"></video>
+            <video class="clip liquid" muted loop playsinline preload="none" poster="../clips/liquid.webp" data-src="../clips/liquid.mp4" width="780" height="1692" aria-hidden="true"></video>
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
+        </div>
+        <div class="copy">
+          <h2>유리 뒤에선 모든 게 휘어요.</h2>
+          <p>탭 바와 미니 플레이어, 메뉴까지 모두 유리예요. 스크롤하면 커버가 그 아래로 지나가며 흐려지고, 가장자리에서 휘어요. 프로스티드는 부드럽게, 리퀴드는 맑게 비쳐요.</p>
+          <div class="segments" role="radiogroup" aria-label="유리">
+            <button type="button" role="radio" aria-checked="true" data-finish="frosted">프로스티드</button>
+            <button type="button" role="radio" aria-checked="false" data-finish="liquid">리퀴드</button>
           </div>
-          <img class="phone" src="/glasscast/shots/latest.webp" data-sea="/glasscast/shots/sea/latest.webp" alt="구독한 모든 프로그램의 새 에피소드가 모인 최신 탭" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/player.webp" data-sea="/glasscast/shots/sea/player.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>원하는 방식으로 듣기.</h3>
-            <p>재생 속도, 무음 건너뛰기, 음성 강조, 광고 건너뛰기, 그리고 흔들면 다시 시작되는 취침 타이머.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/speed.webp" data-sea="/glasscast/shots/sea/speed.webp" alt="무음 건너뛰기와 음성 강조가 있는 속도 및 사운드 패널" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/discover.webp" data-sea="/glasscast/shots/sea/discover.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>다음 최애 팟캐스트를 찾아보세요.</h3>
-            <p>즐겨 듣는 장르에서 골라 드려요. 추천은 휴대폰 안에서 만들어져요.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/discover.webp" data-sea="/glasscast/shots/sea/discover.webp" alt="즐겨 듣는 장르의 추천이 보이는 둘러보기 탭" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/show.webp" data-sea="/glasscast/shots/sea/show.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>프로그램의 모든 것, 한곳에서.</h3>
-            <p>노트, 챕터, 대본까지. 새 에피소드는 Wi-Fi에서 알아서 받아 둬요.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/show.webp" data-sea="/glasscast/shots/sea/show.webp" alt="커버 색을 입은 프로그램 페이지" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>내 보관함, 내 방식대로.</h3>
-            <p>프로그램을 폴더로 묶고 나만의 커버를 달아 보세요. 커버마다 새 에피소드 수가 보이고, 격자는 크게도 작게도.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="구독한 팟캐스트가 모인 보관함" width="600" height="1252" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glasscast/icon.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>나만의 스타일로.</h3>
-            <p>오리지널, 씨글라스, 글라스, 세 가지 모습. 라이트와 다크, 나만의 포인트 컬러, 그리고 15가지 앱 아이콘.</p>
-          </div>
-          <img class="phone" src="/glasscast/shots/settings.webp" data-sea="/glasscast/shots/sea/settings.webp" alt="라이트와 다크 테마, 사용자 지정 색상이 있는 설정" data-sea-alt="오리지널과 씨글라스 모습을 고르는 설정" width="600" height="1252" loading="lazy">
-        </article>
-      </div>
-    </section>
-
-    <section class="glass-look" id="glass">
-      <img class="glow" src="/glasscast/shots/glass/player.webp" alt="" aria-hidden="true">
-      <h2>세 번째 모습, 글라스.</h2>
-      <p>탭 바, 미니 플레이어, 플레이어 컨트롤이 뒤에 있는 화면을 굴절시키는 진짜 유리가 되고, 가장자리에는 빛이 맺혀요. 애플의 레이아웃과 색에 Inter 글꼴까지. 부드럽게 서린 프로스티드, 또는 더 맑은 리퀴드 중에서 골라 보세요.</p>
-      <div class="glass-finish" aria-hidden="true"><span>프로스티드</span><span>리퀴드</span></div>
-      <div class="glass-phones">
-        <img class="phone side" src="/glasscast/shots/glass/library.webp" alt="이어서 듣기와 유리 탭 바가 보이는 글라스 모습의 보관함" width="600" height="1252" loading="lazy">
-        <img class="phone" src="/glasscast/shots/glass/player.webp" alt="커버 위에 유리 컨트롤이 놓인 글라스 모습의 플레이어" width="800" height="1670" loading="lazy">
-        <img class="phone side" src="/glasscast/shots/glass/show.webp" alt="글라스 모습의 프로그램 페이지" width="600" height="1252" loading="lazy">
-      </div>
-    </section>
-
-    <section class="skip" id="skip-ads">
-      <img class="glow" src="/glasscast/shots/speed.webp" data-sea="/glasscast/shots/sea/speed.webp" alt="" aria-hidden="true">
-      <div>
-        <h2>한 번 들은 광고는<br>건너뛰어요.</h2>
-        <p>광고 건너뛰기를 켜면 GlassCast가 휴대폰 안에서 다운로드한 에피소드를 살펴봐요. 같은 광고가 다른 에피소드나 다른 프로그램에서 또 나오면 재생 바에 표시해 두었다가 들을 때 건너뛰어요. 잘못 건너뛰었다면 실행 취소를 누르면 돼요.</p>
-        <p class="note">AI도, 가입도 없고, 아무것도 업로드하지 않아요. 새 광고는 처음 한 번은 그대로 재생돼요.</p>
-      </div>
-      <div class="skip-demo" aria-hidden="true">
-        <div class="skip-toast"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6L5.6 5.8C4.9 5.3 4 5.8 4 6.6z"/><path d="M12 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6l-7.2-5.4c-.7-.5-1.6 0-1.6.8z"/></svg><span>광고 건너뜀</span><b>실행 취소</b></div>
-        <div class="skip-player">
-          <div class="skip-head"><span class="skip-cover"></span><span><strong>트레이드 마감 총정리</strong><small class="latin">Box Score</small></span></div>
-          <div class="skip-line">
-            <span class="skip-played"></span>
-            <span class="skip-ad" style="left: 24%; width: 9%"></span>
-            <span class="skip-ad" style="left: 63%; width: 7%"></span>
-            <span class="skip-dot"></span>
-          </div>
-          <div class="skip-times latin"><span>16:12</span><span>-25:48</span></div>
+          <p class="aside">이 페이지 아래에 있는 바도 똑같이 움직여요.</p>
         </div>
       </div>
     </section>
 
-    <section class="free">
-      <img class="pebble amber" src="/glasscast/pebbles/amber.webp" alt="" aria-hidden="true" width="110" height="120" loading="lazy">
-      <img class="glow" src="/glasscast/shots/library.webp" data-sea="/glasscast/shots/sea/library.webp" alt="" aria-hidden="true">
-      <h2>무료. 광고 없음.<br>가입 필요 없음.</h2>
-      <div class="columns">
-        <div>
-          <h3>내 데이터</h3>
-          <p>무엇을 듣는지는 내 휴대폰에만 남고, 저에게 전송되지 않아요. Google로 로그인하면 구독한 팟캐스트와 폴더, 재생 위치, 북마크가 내 Google Drive의 파일 하나에 보관되어 어느 휴대폰과 TV에서든 이어져요. GlassCast 서버는 없어요. 자세한 내용은 <a href="/glasscast/privacy/">개인정보 처리방침</a>(영문)에서 볼 수 있어요.</p>
+    <section class="field shows" id="color" data-tone="show" data-tab="color">
+      <div class="wrap split">
+        <div class="copy">
+          <h2>팟캐스트마다, 그만의 색으로.</h2>
+          <p>프로그램을 열면 버튼부터 아래쪽 바까지 화면 전체가 커버의 색을 입어요. 하나 골라 보세요.</p>
+          <div class="covers" role="radiogroup" aria-label="프로그램 고르기"></div>
         </div>
-        <div>
-          <h3>그 밖의 기능</h3>
-          <p>메모를 남길 수 있는 북마크, 한 주를 숫자로 보여 주는 청취 기록, 이미 들은 에피소드 표시, 새 에피소드 알림, 오프라인 재생을 위한 다운로드, Chromecast와 Google TV, Android Auto, gPodder와 Nextcloud 동기화, OPML 가져오기와 내보내기, 홈 화면 위젯, 폴더블에 맞춘 플레이어, 그리고 리모컨에 맞춘 Google TV 전용 화면까지.</p>
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <svg class="ck behind" aria-hidden="true"><use href="#ck9"/></svg>
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" id="show-screen">
+            <img src="../shots/shows/nine-lives.webp" data-sea="../shots/sea/shows/nine-lives.webp" alt="커버의 분홍색을 입은 Nine Lives" width="640" height="1387" loading="lazy">
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
         </div>
       </div>
     </section>
 
-    <section class="install">
-      <img class="pebble lagoon" src="/glasscast/pebbles/lagoon.webp" alt="" aria-hidden="true" width="126" height="132" loading="lazy">
-      <img class="pebble rose" src="/glasscast/pebbles/rose.webp" alt="" aria-hidden="true" width="118" height="126" loading="lazy">
-      <h2>GlassCast 시작하기.</h2>
-      <p class="intro">APK를 내려받아 휴대폰이나 Google TV에서 열면 끝이에요. 업데이트는 앱이 알아서 확인하니 한 번만 설치하면 돼요.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          안드로이드용 다운로드
-        </a>
-        <a class="button" href="https://buymeacoffee.com/theglassmaker">커피 한 잔 후원하기</a>
+    <section class="field menus" id="menus" data-tone="mint" data-tab="menus">
+      <div class="wrap">
+        <h2>누른 자리에서 메뉴가 녹아 나와요.</h2>
+        <div class="pair">
+          <figure>
+            <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
+              <svg class="ck behind one" aria-hidden="true"><use href="#ck8"/></svg>
+              <i class="key"></i><i class="key long"></i>
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="../clips/menu.webp" data-src="../clips/menu.mp4" width="640" height="1387" aria-label="에피소드의 점 세 개에서 메뉴가 흘러나왔다가 다시 들어가요"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+              </div></div>
+            </div>
+            <figcaption><strong>점 세 개를 누르면</strong> 버튼에서 메뉴가 흘러나와요. 닫으면 다시 버튼 속으로 흘러들어가요.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
+              <svg class="ck behind two" aria-hidden="true"><use href="#ck7"/></svg>
+              <i class="key"></i><i class="key long"></i>
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="../clips/fan.webp" data-src="../clips/fan.mp4" width="640" height="1387" aria-label="에피소드를 길게 누르면 메뉴가 유리 방울처럼 손가락 주위로 퍼져요"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+              </div></div>
+            </div>
+            <figcaption><strong>심플 메뉴를 켜고</strong> 에피소드를 길게 누르면 메뉴가 손가락 주위로 한 방울씩 떨어져 나와요. 원하는 쪽으로 밀고 손을 떼면 돼요.</figcaption>
+          </figure>
+        </div>
       </div>
-      <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glasscast.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fanixitea%2FGlassCast-for-Android%22%2C%22author%22%3A%22anixitea%22%2C%22name%22%3A%22GlassCast%22%7D"><img src="/glasscast/obtainium.png" alt="Obtainium에서 받기" width="161" height="48"></a>
+    </section>
+
+    <section class="field sky" id="sky" data-tone="clear" data-tab="sky">
+      <div class="scenes" aria-hidden="true"></div>
+      <div class="wrap split">
+        <div class="copy">
+          <h2>비, 햇살, 아니면 레몬.</h2>
+          <p>앱 전체 뒤에 배경을 깔 수 있어요. 배경은 열두 가지, 그리고 지금 있는 곳의 날씨를 따라가는 배경이 하나 더 있어요. 비도 눈도 번개도 살아 움직여요.</p>
+          <div class="skies" role="radiogroup" aria-label="배경 고르기"></div>
+        </div>
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen" id="sky-screen">
+            <img src="../shots/sky/clear.webp" alt="파란 하늘을 배경으로 한 GlassCast 보관함" width="616" height="1336" loading="lazy">
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="field listen" id="features" data-tone="lilac" data-tab="listen">
+      <div class="wrap">
+        <h2>아, 팟캐스트도 들을 수 있어요.</h2>
+        <p class="intro">아이폰에서 안드로이드로 옮긴 뒤, 마음에 드는 팟캐스트 앱을 찾지 못해 직접 만들었어요.</p>
+        <div class="tiles">
+          <article class="tile ads" id="skip-ads">
+            <div class="text">
+              <h3>한 번 들은 광고는 건너뛰어요.</h3>
+              <p>광고 건너뛰기를 켜면 GlassCast가 휴대폰 안에서 다운로드한 에피소드를 살펴봐요. 같은 광고가 다른 에피소드나 다른 프로그램에서 또 나오면 들을 때 건너뛰고, 잘못 건너뛰었다면 실행 취소를 누르면 돼요. AI를 쓰지 않고, 아무것도 업로드하지 않아요. 새 광고는 처음 한 번은 그대로 재생돼요.</p>
+            </div>
+            <div class="skip-demo" aria-hidden="true">
+              <div class="skip-toast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6L5.6 5.8C4.9 5.3 4 5.8 4 6.6z"/><path d="M12 6.6v10.8c0 .8.9 1.3 1.6.8l7.2-5.4c.5-.4.5-1.2 0-1.6l-7.2-5.4c-.7-.5-1.6 0-1.6.8z"/></svg><span>광고 건너뜀</span><b>실행 취소</b></div>
+              <div class="skip-player">
+                <div class="skip-head"><img src="../shots/covers/nine-lives.webp" alt="" width="60" height="60" loading="lazy"><span><strong>The Cat Who Took the Train</strong><small>Nine Lives</small></span></div>
+                <div class="skip-line">
+                  <span class="skip-played"></span>
+                  <span class="skip-ad" style="left: 24%; width: 9%"></span>
+                  <span class="skip-ad" style="left: 63%; width: 7%"></span>
+                  <span class="skip-dot"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile read">
+            <div class="text">
+              <h3>따라 읽어요.</h3>
+              <p>말하는 단어마다 글자가 밝아지고, 줄을 누르면 거기서부터 재생돼요. 대본이 없는 프로그램은 내 API 키로 만들 수 있고, 다음에 듣는 사람은 그 대본을 무료로 받아요.</p>
+            </div>
+            <p class="lines" aria-hidden="true"><span>항구마다 하나씩</span> <span>분실물 상자가 있어요.</span> <span>그중 하나를</span> <span>열어 봤어요.</span></p>
+          </article>
+
+          <article class="tile history">
+            <div class="text">
+              <h3>색으로 보는 한 주.</h3>
+              <p>기록에서는 하루마다 튜브 하나가 그날 들은 프로그램의 색으로 차올라요. 요일을 누르면 그날만 볼 수 있어요.</p>
+            </div>
+            <div class="tubes" aria-hidden="true"></div>
+          </article>
+
+          <article class="tile latest">
+            <div class="text">
+              <h3>새 에피소드를 한 목록에.</h3>
+              <p>왼쪽으로 밀면 다운로드, 오른쪽으로 밀면 들은 에피소드로 표시돼요.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="../clips/swipe.webp" data-src="../clips/swipe.mp4" width="616" height="1336" aria-label="최신 목록에서 에피소드를 미는 모습"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="tile speed">
+            <div class="text">
+              <h3>빠르게, 느리게, 잠들 때까지.</h3>
+              <p>눈금을 밀어 속도를 맞추고, 무음은 건너뛰고, 작은 목소리는 키워요. 취침 타이머는 휴대폰을 흔들면 다시 시작돼요.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <img src="../shots/speed.webp" data-sea="../shots/sea/speed.webp" alt="속도 및 사운드 화면. 밀어서 맞추는 눈금과 무음 건너뛰기, 음성 강조 스위치가 있어요" width="640" height="1387" loading="lazy">
+                <div class="bar light"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="tile library">
+            <div class="text">
+              <h3>마음대로 정리하는 보관함.</h3>
+              <p>프로그램을 폴더로 묶고 나만의 커버를 달아 보세요. 커버마다 새 에피소드 수가 보이고, 격자는 크게도 작게도 볼 수 있어요.</p>
+            </div>
+            <div class="phone drop">
+              <div class="bezel"><div class="screen">
+                <img src="../shots/library.webp" data-sea="../shots/sea/library.webp" alt="커버들 위에 이어서 듣기가 있는 보관함" width="640" height="1387" loading="lazy">
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="field tv" id="tv" data-tone="night" data-tab="tv">
+      <div class="wrap">
+        <h2>TV에서도 만나요.</h2>
+        <p class="intro">같은 앱을 Google TV에 설치하면 리모컨에 맞춘 전용 화면이 나와요. 휴대폰으로 코드를 스캔해 로그인하면 듣던 곳부터 TV에서 이어져요.</p>
+        <div class="set">
+          <img src="../shots/tv.webp" alt="TV에 띄운 GlassCast. 보관함 뒤로 노을이 지고 옆에는 유리 바가 있어요" width="1600" height="900" loading="lazy">
+        </div>
+        <i class="foot" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="field looks" id="looks" data-tone="peach">
+      <div class="wrap">
+        <h2>세 가지 모습, 열아홉 가지 아이콘.</h2>
+        <p class="intro">머티리얼 글라스가 새로 나온 모습이에요. 오리지널은 평평하고 단순해요. 씨글라스는 화면이 종이 같고 버튼은 서리 낀 유리 조각 같아요. 맨 위의 스위치를 켜면 이 페이지도 씨글라스로 바뀌어요.</p>
+        <div class="three">
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="../shots/look-original.webp" alt="오리지널로 본 보관함" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>오리지널</figcaption></figure>
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="../shots/look-material.webp" alt="머티리얼 글라스로 본 보관함" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>머티리얼 글라스</figcaption></figure>
+          <figure><div class="phone"><div class="bezel"><div class="screen"><img src="../shots/look-sea.webp" alt="씨글라스로 본 보관함" width="640" height="1387" loading="lazy"><div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i></div></div></div><figcaption>씨글라스</figcaption></figure>
+        </div>
+        <div class="icons" role="img" aria-label="GlassCast의 앱 아이콘 열아홉 가지"></div>
+      </div>
+    </section>
+
+    <section class="field free" id="free" data-tone="purple">
+      <div class="under" aria-hidden="true"><svg class="ck ck-8"><use href="#ck9"/></svg></div>
+      <img class="pebble amber" src="../pebbles/amber.webp" alt="" aria-hidden="true" width="110" height="120" loading="lazy">
+      <div class="wrap">
+        <h2>무료. 광고 없음. 가입 필요 없음.</h2>
+        <div class="columns">
+          <div>
+            <h3>내 데이터</h3>
+            <p>무엇을 듣는지는 내 휴대폰에만 남고, 분석도 추적도 하지 않아요. Google로 로그인하면 구독한 프로그램과 재생 위치, 북마크, 기록이 내 Google Drive의 파일 하나에 보관되어 어느 휴대폰과 TV에서든 이어져요. 제가 운영하는 서버는 듣는 분들이 나눈 대본을 보관하는 곳 하나뿐이에요. 대본을 열 때 어떤 에피소드인지만 묻고, 누가 묻는지는 알리지 않아요. 자세한 내용은 <a href="../privacy/">개인정보 처리방침(영문)</a>에서 볼 수 있어요.</p>
+          </div>
+          <div>
+            <h3>그 밖의 기능</h3>
+            <p>메모를 남길 수 있는 북마크, 챕터, 이미 들은 에피소드 표시, 휴대폰 안에서 골라 주는 추천, 새 에피소드 알림, Wi-Fi에서 알아서 받아 두는 다운로드, Chromecast, Android Auto, gPodder와 Nextcloud 동기화, OPML 가져오기와 내보내기, 홈 화면 위젯, 그리고 폴더블에 맞춘 플레이어까지.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="field install" id="get" data-tone="butter">
+      <div class="under" aria-hidden="true"><svg class="ck ck-6"><use href="#ck9"/></svg><svg class="ck ck-7"><use href="#ck8"/></svg></div>
+      <img class="pebble lagoon" src="../pebbles/lagoon.webp" alt="" aria-hidden="true" width="126" height="132" loading="lazy">
+      <img class="pebble rose" src="../pebbles/rose.webp" alt="" aria-hidden="true" width="118" height="126" loading="lazy">
+      <div class="wrap">
+        <img class="big-icon" src="../shots/icon-material.webp" data-sea="../shots/icon-sea.webp" alt="" width="144" height="144" loading="lazy">
+        <h2>GlassCast 시작하기.</h2>
+        <p class="intro">APK를 내려받아 휴대폰이나 Google TV에서 열면 끝이에요. 업데이트는 앱이 알아서 확인하니 한 번만 설치하면 돼요.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>안드로이드용 다운로드</a>
+          <a class="button" href="https://buymeacoffee.com/theglassmaker">커피 한 잔 후원하기</a>
+        </div>
+        <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glasscast.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fanixitea%2FGlassCast-for-Android%22%2C%22author%22%3A%22anixitea%22%2C%22name%22%3A%22GlassCast%22%7D"><img src="../obtainium.png" alt="Obtainium에서 받기" width="161" height="48"></a>
+        <p class="contact">궁금한 점, 버그, 아이디어는 X에서 편하게 알려 주세요. <a href="https://x.com/thegIassmaker" rel="me" aria-label="X의 theglassmaker">@thegIassmaker</a></p>
+        <footer>
+          <p><a href="../privacy/">개인정보 처리방침</a><a href="https://github.com/anixitea/GlassCast-for-Android">GitHub</a><a href="../" lang="en">English</a><a href="../../">theglassmaker</a></p>
+          <p class="small">사진 속 프로그램은 모두 지어낸 거예요.</p>
+        </footer>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <a href="/glasscast/privacy/">개인정보 처리방침</a><span class="dot">·</span><a class="latin" href="https://github.com/anixitea/GlassCast-for-Android">GitHub</a><span class="dot">·</span><a class="latin" href="/glasscast/" lang="en">English</a><span class="dot">·</span><a class="latin" href="/">theglassmaker</a>
-  </footer>
-
-  <div class="mini" id="mini">
-    <div class="mini-shadow" aria-hidden="true"></div>
-    <div class="mini-bg" aria-hidden="true"></div>
-    <a class="mini-card" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest" aria-label="안드로이드용 GlassCast 다운로드">
-      <span class="mini-row">
-        <span class="mini-text">
-          <span class="mini-title latin">GlassCast</span>
-          <span class="mini-sub">안드로이드용 무료 팟캐스트 앱</span>
-          <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
+  <div class="dock" id="dock" data-tone="butter">
+    <div class="mini">
+      <div class="mini-shadow" aria-hidden="true"></div>
+      <div class="mini-bg" aria-hidden="true"></div>
+      <a class="mini-card" href="https://github.com/anixitea/GlassCast-for-Android/releases/latest" aria-label="안드로이드용 GlassCast 다운로드">
+        <span class="mini-row">
+          <span class="mini-text">
+            <span class="mini-title">GlassCast 2.7</span>
+            <span class="mini-sub">안드로이드용 무료 앱</span>
+            <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
+          </span>
+          <span class="mini-button" aria-hidden="true"><svg><use href="#i-down"/></svg></span>
         </span>
-        <span class="mini-button" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
-      </span>
-    </a>
-    <img class="mini-art" src="/glasscast/icon.webp" alt="" width="48" height="48">
-    <svg class="mini-ring" aria-hidden="true"><path class="track"/><path class="arc"/></svg>
-    <button class="mini-bubble" type="button" aria-label="다운로드 보기" hidden></button>
+      </a>
+      <img class="mini-art" src="../icon.webp" alt="" width="46" height="46">
+      <svg class="mini-ring" aria-hidden="true"><path class="track"/><path class="arc"/></svg>
+      <button class="mini-bubble" type="button" aria-label="다운로드 보기" hidden></button>
+    </div>
+    <nav class="tabs" aria-label="이 페이지">
+      <span class="tabs-bg" aria-hidden="true"></span>
+      <span class="lit" aria-hidden="true"></span>
+      <a href="#glass" data-tab="glass"><svg aria-hidden="true"><use href="#i-glass"/></svg><span>유리</span></a>
+      <a href="#color" data-tab="color"><svg aria-hidden="true"><use href="#i-color"/></svg><span>색</span></a>
+      <a href="#menus" data-tab="menus"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>메뉴</span></a>
+      <a href="#sky" data-tab="sky"><svg aria-hidden="true"><use href="#i-sky"/></svg><span>날씨</span></a>
+      <a href="#features" data-tab="listen"><svg aria-hidden="true"><use href="#i-ear"/></svg><span>듣기</span></a>
+      <a href="#tv" data-tab="tv"><svg aria-hidden="true"><use href="#i-tv"/></svg><span>TV</span></a>
+    </nav>
   </div>
-  <script src="/glasscast/sea.js" defer></script>
-  <script src="/glasscast/mini.js" defer></script>
+
+  <dialog class="film" aria-label="GlassCast 2.7 영상">
+    <button class="film-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video controls playsinline preload="none" poster="../clips/film.webp" width="1080" height="1350"></video>
+  </dialog>
+
+  <script type="application/json" id="words">{"Clear Sky":"맑음","Rain":"비","Storm":"뇌우","Snow":"눈","Sunrise":"일출","Sunset":"노을","Lemon Grove":"레몬밭","Wildflowers":"들꽃"}</script>
+  <script src="../look.js" defer></script>
+  <script src="../glass.js" defer></script>
+  <script src="../page.js" defer></script>
+  <script src="../dock.js" defer></script>
 </body>
 </html>

@@ -5,84 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlassCast Privacy Policy</title>
   <meta name="description" content="How GlassCast handles your information.">
-  <link rel="icon" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#fbe28c">
+  <link rel="icon" href="../../favicon.png">
+  <link rel="preload" href="../fonts/display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../glasscast.css">
+  <link rel="stylesheet" href="../sea.css">
+  <script>
+    // Follows the look picked on GlassCast's page.
+    try { if (localStorage.getItem("glasscast-look") === "sea") document.documentElement.dataset.look = "sea"; } catch (e) { /* the usual look, then */ }
+  </script>
 </head>
-<body>
-  <main class="page policy">
-    <a class="back" href="/glasscast/">GlassCast</a>
-
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated November 13, 2026</p>
-
-    <section class="panel">
-      <p>GlassCast is a podcast app for Android made by one person, theglassmaker. This page explains what the app does with your information.</p>
-      <p><strong>The short version:</strong> GlassCast has no server of its own and no analytics or ads. What you listen to stays on your phone, or in your own Google account if you choose to sign in. I never receive it.</p>
-    </section>
-
-    <section class="panel">
+<body class="policy">
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../icon.webp" alt="" width="40" height="40">GlassCast</a>
+    <nav aria-label="Site"><a href="../">Back to GlassCast</a></nav>
+  </header>
+  <main class="wrap">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated December 23, 2026</p>
+    <p class="short">GlassCast is a podcast app for Android made by one person, theglassmaker. It has no ads, no analytics and no account of its own. What you listen to stays on your phone, or in your own Google account if you choose to sign in. I never receive your library or your history. The one server I run holds transcripts that listeners share. When you open one, it’s asked for that episode, and it isn’t told who’s asking.</p>
+    <section class="card butter">
       <h2>What stays on your phone</h2>
-      <p>The shows you follow and your folders, your episodes, where you are in each one, your bookmarks and their notes, your queue, your downloads, your listening history and the listening time History shows, and your settings are all stored on your device. Uninstalling the app deletes them.</p>
-      <p>If you turn on Skip ads, the app goes through the audio of your downloaded episodes on your device to find ads that repeat across episodes and shows. That happens entirely on your device, and nothing about it is sent anywhere.</p>
-      <p>If you give a folder a cover, the app keeps a small square copy of the picture you chose. It only reads the one picture you pick, with Android's photo picker, and has no access to the rest of your photos.</p>
-      <p>If the app crashes or stops responding, a report is saved on your phone. It's only sent anywhere if you choose to share it yourself from Settings, using whichever app you pick.</p>
+      <p>The shows you follow and your folders, your episodes, where you are in each one, your bookmarks and their notes, your queue, your downloads, your listening history and the time History counts, and your settings are all stored on your device. Uninstalling the app deletes them.</p>
+      <p>If you turn on Skip Ads, the app goes through the audio of your downloaded episodes on your device to find ads that repeat across episodes and shows. That happens entirely on your device, and nothing about it is sent anywhere.</p>
+      <p>If you add a Groq or Deepgram key, it’s kept encrypted on your phone, and it’s left out of backup files.</p>
+      <p>If you give a folder a cover, the app keeps a small square copy of the picture you chose. It only reads the one picture you pick, with Android’s photo picker, and has no access to the rest of your photos.</p>
+      <p>If the app crashes or stops responding, a report is saved on your phone. It’s only sent anywhere if you choose to share it yourself from Settings, using whichever app you pick.</p>
       <p>A backup file is saved wherever you choose to save it.</p>
-    </section>
 
-    <section class="panel">
+    </section>
+    <section class="card aqua">
       <h2>Who the app talks to</h2>
       <ul>
         <li><strong>Podcast publishers.</strong> To get show feeds, artwork and the episodes you play or download, the app asks the servers those shows are published on. Like any website, they can see your IP address.</li>
-        <li><strong>Apple's podcast directory.</strong> When you search for a show or open Discover, the app asks Apple's public iTunes Search API for results. It sends your search words, or asks for the top shows in a category. Discover picks the categories on your phone from the shows you follow; your list of shows isn't sent.</li>
+        <li><strong>Apple’s podcast directory.</strong> When you search for a show or open Discover, the app asks Apple’s public iTunes Search API for results. It sends your search words, or asks for the top shows in a category, and says which country’s charts to use. The country is the one you pick, or the one your mobile network, SIM or time zone points to. Discover works out its suggestions on your phone; your list of shows isn’t sent.</li>
+        <li><strong>GlassCast cloud.</strong> A small server of mine that holds shared transcripts. See below.</li>
+        <li><strong>Groq or Deepgram, only with a key of your own.</strong> See below.</li>
+        <li><strong>Open-Meteo, only for the weather background.</strong> See below.</li>
         <li><strong>GitHub.</strong> The app checks GitHub for new versions of GlassCast and downloads updates from there.</li>
         <li><strong>gPodder or Nextcloud, only if you set it up.</strong> If you turn on sync, the app sends your subscriptions and episode progress to the server you choose, signed in with the details you enter. Your password is kept encrypted on your phone.</li>
-        <li><strong>Cast devices.</strong> When you cast, the episode's address and details go to the Chromecast or Google TV you choose.</li>
+        <li><strong>Cast devices.</strong> When you cast, the episode’s address and details go to the Chromecast or Google TV you choose.</li>
         <li><strong>Google, only if you sign in.</strong> See below.</li>
       </ul>
-    </section>
 
-    <section class="panel">
+    </section>
+    <section class="card peach">
+      <h2>Transcripts</h2>
+      <p>When a show publishes its own transcript, the app reads that one.</p>
+      <p>When it doesn’t, and you open or make a transcript, the app asks GlassCast cloud whether another listener has already shared one. It asks with a code worked out from the show and the episode, and sends no name, account or device ID.</p>
+      <p>If you make a transcript with your own Groq or Deepgram key, that service gets the episode so it can turn it into text: its address, or a smaller copy of the audio when the file is too big. With a Groq key, the finished text also goes to Groq to work out chapters. Those requests are made with your key, under that service’s own terms.</p>
+      <p>A transcript made that way is then shared to GlassCast cloud with its chapters and the IDs of its show and episode, so the next listener gets it without paying for one. Nothing about you is attached to it.</p>
+      <p>Like any website, GlassCast cloud can see your IP address. It uses it to limit how many requests one address can make in a minute, and to count each listener once when a transcript is reported as wrong, as a scrambled code that changes every day.</p>
+
+    </section>
+    <section class="card blue">
+      <h2>Weather</h2>
+      <p>If you choose the weather background, the app asks Open-Meteo what the sky is doing, once an hour at most. It sends the place rounded to a tenth of a degree, which is about 10 km (6 miles), not your exact position.</p>
+      <p>It only reads your location if you allow it. You can type a town instead, and then your search for that town is what’s sent. The name of the place comes from your phone’s own maps service.</p>
+      <p>With any other background, or none, none of this happens.</p>
+
+    </section>
+    <section class="card lilac">
       <h2>Sign in with Google</h2>
       <p>Signing in is optional. It keeps your library the same on every phone and TV you use.</p>
-      <p>On Google TV you sign in with your phone: the TV shows a QR code and a short code, and you approve it there. The TV then keeps a sign-in token from Google in the app's private storage, so it can sync until you sign out.</p>
+      <p>On Google TV you sign in with your phone: the TV shows a QR code and a short code, and you approve it there. The TV then keeps a sign-in token from Google in the app’s private storage, so it can sync until you sign out.</p>
       <h3>What GlassCast asks Google for</h3>
-      <p>One permission: <code>https://www.googleapis.com/auth/drive.file</code>, shown by Google as "See, edit, create, and delete only the specific Google Drive files you use with this app". It lets GlassCast keep one file of its own in your Google Drive, called GlassCast library.json. GlassCast can't see, open or change any of your other files.</p>
-      <p>Versions 1.8 to 2.0 kept that file in a hidden folder instead, with the permission <code>https://www.googleapis.com/auth/drive.appdata</code>. If you gave that permission to one of those versions, the app reads the old file when there's no GlassCast library.json in your Drive yet, to move your library over. It never asks for that permission again.</p>
-      <h3>What's stored there</h3>
-      <p>One file with the shows you follow (their feed addresses, and when you followed or unfollowed them) and the folders you've put them in, any folder covers you've chosen, which episodes you've played and where you are in them, your bookmarks and their notes, your queue, and the app's settings. Your listening history and listening time stay on each device. It's in your Google account, not on a server of mine.</p>
+      <p>One permission: <code>https://www.googleapis.com/auth/drive.file</code>, shown by Google as “See, edit, create, and delete only the specific Google Drive files you use with this app”. It lets GlassCast keep one file of its own in your Google Drive, called GlassCast library.json. GlassCast can’t see, open or change any of your other files.</p>
+      <p>Versions 1.8 to 2.0 kept that file in a hidden folder instead, with the permission <code>https://www.googleapis.com/auth/drive.appdata</code>. If you gave that permission to one of those versions, the app reads the old file when there’s no GlassCast library.json in your Drive yet, to move your library over. It never asks for that permission again.</p>
+      <h3>What’s stored there</h3>
+      <p>One file with the shows you follow (their feed addresses, and when you followed or unfollowed them) and the folders you’ve put them in, any folder covers you’ve chosen, which episodes you’ve played and where you are in them, your bookmarks and their notes, your queue, your listening history and the time it counts, the app’s settings, and your Groq or Deepgram key if you added one, so transcripts work on your other devices too. It’s in your Google account, not on a server of mine.</p>
       <h3>Your name, email address and photo</h3>
-      <p>The app reads these from your Google account so Settings can show which account you're signed in with. They stay on your device.</p>
-      <h3>How it's used</h3>
+      <p>The app reads these from your Google account so Settings can show which account you’re signed in with. They stay on your device.</p>
+      <h3>How it’s used</h3>
       <ul>
         <li>Only to keep your library in sync between your devices.</li>
-        <li>It isn't sold, shared or given to anyone, and it isn't used for advertising or to train AI models.</li>
-        <li>Nobody reads it. I have no way to: it's in your account, and only the app on your own devices opens it.</li>
+        <li>It isn’t sold, shared or given to anyone, and it isn’t used for advertising or to train AI models.</li>
+        <li>Nobody reads it. I have no way to: it’s in your account, and only the app on your own devices opens it.</li>
       </ul>
-      <p>GlassCast's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <p>GlassCast’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
       <h3>Signing out and deleting</h3>
       <ul>
-        <li>Sign out in Settings to remove GlassCast's access to your Google account. Your library stays on the device, and the copy in your Drive stays there for the next time you sign in.</li>
+        <li>Sign out in Settings to remove GlassCast’s access to your Google account. Your library stays on the device, and the copy in your Drive stays there for the next time you sign in.</li>
         <li>To delete that copy, delete GlassCast library.json from your Google Drive. If you signed in with version 2.0 or earlier, an older copy may also be in the hidden folder: open Google Drive on the web, go to Settings, then Manage apps, find GlassCast, and choose Delete hidden app data.</li>
-        <li>You can also remove GlassCast's access at any time from <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+        <li>You can also remove GlassCast’s access at any time from <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
       </ul>
-    </section>
 
-    <section class="panel">
+    </section>
+    <section class="card mint">
       <h2>Children</h2>
-      <p>GlassCast isn't made for children under 13, and it doesn't knowingly collect information from them.</p>
-    </section>
+      <p>GlassCast isn’t made for children under 13, and it doesn’t knowingly collect information from them.</p>
 
-    <section class="panel">
+    </section>
+    <section class="card pink">
       <h2>Changes and contact</h2>
       <p>If this policy changes, the new version will be posted on this page with a new date.</p>
-      <p>Questions? Open an issue on <a href="https://github.com/anixitea/GlassCast-for-Android/issues">GlassCast's GitHub page</a>.</p>
-    </section>
+      <p>Questions? Find me on X at <a href="https://x.com/thegIassmaker" rel="me" aria-label="theglassmaker on X">@thegIassmaker</a>, or open an issue on <a href="https://github.com/anixitea/GlassCast-for-Android/issues">GlassCast’s GitHub page</a>.</p>
 
+    </section>
     <footer>
-      <a href="/glasscast/">GlassCast</a><span class="dot">·</span><a href="https://buymeacoffee.com/theglassmaker">Buy me a coffee</a>
+      <p><a href="../">GlassCast</a><a href="https://github.com/anixitea/GlassCast-for-Android">GitHub</a><a href="https://buymeacoffee.com/theglassmaker">Buy me a coffee</a></p>
     </footer>
   </main>
 </body>
