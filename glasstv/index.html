@@ -129,7 +129,7 @@
 
       <section class="stop" id="menus"><div class="say">
         <h2>Hold OK, and it's yours to change.</h2>
-        <p>Move an app, put it in a folder, rename it or give it another picture. Hold Home instead for Control Center: what's playing, a sleep timer, light and dark, and the way into your TV's own settings.</p>
+        <p>Move an app, put it in a folder, rename it or give it another picture. Hold Home instead for Control Center: what's playing, a sleep timer, light and dark, and the way into your TV's own settings. It opens over any other app too, while your show goes on underneath.</p>
         <div class="chips"><button type="button" data-hold="ok">Hold OK</button><button type="button" data-hold="home">Hold Home</button></div>
       </div></section>
 
@@ -150,7 +150,7 @@
       </div>
       <div class="row flip">
         <img src="pics/search.webp" width="1600" height="900" loading="lazy" alt="Search, with an app and three shows found for the letters t, h, e, and places to look further">
-        <div><h3>One search for all of it.</h3><p>It looks through your apps, their shows, your music and your podcasts while you type. Whatever isn't there can go on to Gemini, or to an app with a search of its own, with your words already in it.</p></div>
+        <div><h3>One search for all of it.</h3><p>It looks through your apps, their shows, your music and your podcasts while you type. For whatever isn't there, it opens Gemini, so you can ask out loud, or an app with a search of its own, with your words already in it.</p></div>
       </div>
       <div class="row">
         <img src="pics/apps.webp" width="1600" height="900" loading="lazy" alt="All Apps, two rows of large colorful tiles">
@@ -179,7 +179,7 @@
 adb connect &lt;the TV's address&gt;
 adb install -r GlassTV.apk</code></pre>
           </details></li>
-        <li><h3>Open it</h3><p>GlassTV asks for what it needs one thing at a time, and you can leave any of it for later. The first is the Home button. Google TV has no setting for choosing a home screen, so GlassTV listens for that button with an accessibility service. It sees that key and which app opens, and never what's on your screen.</p>
+        <li><h3>Open it</h3><p>GlassTV asks for what it needs one thing at a time, and you can leave any of it for later. The first is the Home button. Google TV has no setting for choosing a home screen, so GlassTV listens for that button with an accessibility service. It sees that button, another one if you choose one for Control Center, and which app opens. It never sees what's on your screen.</p>
           <details><summary>If the switch won't turn on</summary>
             <p>Android holds it back for apps that didn't come from a store. Run this once from a computer, then try again:</p>
             <pre><code>adb shell appops set com.glasstv.launcher ACCESS_RESTRICTED_SETTINGS allow</code></pre>
