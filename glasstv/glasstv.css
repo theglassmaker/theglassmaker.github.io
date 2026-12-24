@@ -130,10 +130,18 @@ button { font: inherit; color: inherit; }
 .story { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
 .stop { height: 128vh; }
 .stop:last-child { height: 112vh; }
-.say { position: sticky; top: calc(50vh - min(34vh, 300px)); width: min(29vw, 425px); margin-left: max(5vw, calc((100vw - 1640px) / 2 + 40px)); }
+.say { --at: calc(50vh - min(34vh, 300px)); position: sticky; top: var(--at); width: min(29vw, 425px); margin-left: max(5vw, calc((100vw - 1640px) / 2 + 40px)); }
 .js .say { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .45s, visibility 0s .35s; visibility: hidden; }
 .js .stop.on .say { opacity: 1; translate: none; visibility: visible; transition: opacity .5s .12s, translate .6s .12s cubic-bezier(.2, .8, .3, 1), visibility 0s; }
 .stop.on .say > * { pointer-events: auto; }
+/* The words are in their place before they show and until they're gone, so they
+   never travel over the remote. A part takes over once its top is 55% of the way
+   down (room.js), and the last one leaves along with the room. */
+@media (min-width: 861px) {
+  .js .stop { display: flow-root; }
+  .js .say { margin-top: calc(var(--at) - 58vh); margin-bottom: -50vh; }
+  .js .stop:last-child .say { height: calc(100vh - var(--at)); height: calc(100svh - var(--at)); margin-bottom: 0; }
+}
 .say h1 { font-size: min(4.250vw, 7.800vh, 63px); line-height: 1.02; letter-spacing: -.025em; }
 .say h2 { font-size: min(3.600vw, 6.400vh, 54px); line-height: 1.05; letter-spacing: -.022em; }
 .say p { margin-top: 1.1em; font-size: clamp(16px, 1.250vw, 18px); color: var(--soft); text-wrap: pretty; }
@@ -214,7 +222,7 @@ pre { position: relative; margin: 14px 0 0; background: #1b49c4; border-radius: 
 @media (max-height: 760px) and (min-width: 861px) { .hand { scale: .7; bottom: -67px; } }
 @media (max-height: 690px) and (min-width: 861px) {
   .hand { scale: .62; bottom: -58px; }
-  .say { top: 13.500vh; }
+  .say { --at: 13.500vh; }
   .say h1 { font-size: min(4.250vw, 7.200vh); }
   .say p { font-size: 15px; margin-top: .9em; }
   .say .hint { display: none; }
@@ -265,6 +273,7 @@ pre { position: relative; margin: 14px 0 0; background: #1b49c4; border-radius: 
 
 /* No script, or no WebGL: the room as it is, with everything said in order. */
 html:not(.js) .stop { height: auto; min-height: 60vh; }
+html:not(.js) .hand { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
