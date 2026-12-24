@@ -1,0 +1,130 @@
+/* The Glass Maker's front page: a string of molten glass (strand.js), and then a
+   field of color for each app, every one of them running down into the next. */
+
+@font-face { font-family: "Round"; font-weight: 580; font-display: swap; src: url(fonts/round-580.woff2) format("woff2"); }
+@font-face { font-family: "Sans"; font-weight: 400; font-display: swap; src: url(../glasscast/fonts/text-400.woff2) format("woff2"); }
+@font-face { font-family: "Sans"; font-weight: 500; font-display: swap; src: url(../glasscast/fonts/text-500.woff2) format("woff2"); }
+@font-face { font-family: "Sans"; font-weight: 600; font-display: swap; src: url(../glasscast/fonts/text-600.woff2) format("woff2"); }
+
+:root { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cpath d='M359.6 58.0A198.9 198.9 0 0 1 640.4 58.0A198.9 198.9 0 0 0 758.0 114.7A198.9 198.9 0 0 1 933.1 334.2A198.9 198.9 0 0 0 962.1 461.5A198.9 198.9 0 0 1 899.6 735.2A198.9 198.9 0 0 0 818.3 837.3A198.9 198.9 0 0 1 565.3 959.1A198.9 198.9 0 0 0 434.7 959.1A198.9 198.9 0 0 1 181.7 837.3A198.9 198.9 0 0 0 100.4 735.2A198.9 198.9 0 0 1 37.9 461.5A198.9 198.9 0 0 0 66.9 334.2A198.9 198.9 0 0 1 242.0 114.7A198.9 198.9 0 0 0 359.6 58.0Z'/%3E%3C/svg%3E"); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: #1c1140; color: #fff; font: 400 19px/1.5 "Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+p { margin: 0; text-wrap: pretty; }
+h1, h2 { font-family: "Round", "Sans", system-ui, sans-serif; font-weight: 580; margin: 0; letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(56px, 8.4vw, 132px); line-height: .94; outline: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.wrap { width: min(1400px, 100% - clamp(48px, 11vw, 200px)); margin: 0 auto; position: relative; }
+
+/* ------------------------------------------------------------ the first screen */
+
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 372px; max-height: 1180px; z-index: 3; background: #21134a url(pics/hero.webp) 50% 100% / cover no-repeat; }
+.hero canvas { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; pointer-events: none; max-width: none; }
+.hero .glass { z-index: 2; }
+.glassy .hero { background: none; }
+.glassy .hero canvas { opacity: 1; }
+.hero .wrap { padding-top: clamp(20px, 8.500vh, 104px); z-index: 1; pointer-events: none; }
+h1 { font-size: min(11.2vw, 27vh, 178px); line-height: .92; letter-spacing: -.03em; white-space: nowrap; }
+.lede { text-wrap: balance; margin-top: clamp(8px, 2.2vh, 24px); font-size: clamp(18px, 1.9vw, 28px); line-height: 1.35; max-width: 23em; color: #dccdfb; }
+
+.drops { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.drops > * { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; pointer-events: auto; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; text-decoration: none; opacity: 0; }
+.glassy .drops > * { opacity: 1; }
+.drops .held { cursor: grabbing; }
+.drops svg { width: 56%; height: auto; overflow: visible; pointer-events: none; will-change: transform; }
+.drops .cast svg { width: 47%; transform-origin: 47% 53%; }
+.drops b { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); font: 600 clamp(16px, 1.35vw, 20px)/1 "Sans", system-ui, sans-serif; color: #fff; white-space: nowrap; }
+.drops a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.drops a:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.drops .tip b { font-weight: 500; font-size: clamp(15px, 1.2vw, 18px); color: #cdbdf4; top: auto; bottom: calc(100% + 12px); transition: opacity .4s; }
+.pulled .drops .tip b { opacity: 0; }
+.hero .wrap, .drops b { transition: opacity .18s; }
+.flooding .wrap, .flooding .drops b { opacity: 0; }
+
+.plain .drops { display: flex; flex-wrap: wrap; align-content: flex-end; align-items: center; justify-content: center; gap: 8px; padding: 14px 10px; }
+.plain .drops > * { position: static; opacity: 1; border-radius: 24px; padding: 0 clamp(13px, 3.6vw, 24px); height: 48px; background: #fff; }
+.plain .drops b { position: static; transform: none; color: #290d52; font-size: clamp(14px, 4vw, 18px); } .plain .drops svg, .plain .drops .tip { display: none; }
+
+/* ---------------------------------------------------------- a field for each app */
+
+.field { position: relative; background: var(--field); color: var(--ink); padding: clamp(200px, 16.500vw, 262px) 0 clamp(96px, 8.500vw, 140px); isolation: isolate; overflow-x: clip; }
+.melt { position: absolute; left: 0; top: -2px; width: 100%; max-width: none; height: 300px; z-index: 2; pointer-events: none; }
+.melt path { fill: var(--above); }
+.cast { --field: #c8a5ff; --ink: #290d52; --pale: #d9c0ff; --deep: #b78cf7; --button: #290d52; --on: #fff; }
+.tv { --above: #c8a5ff; --field: #84c8ff; --ink: #052452; --pale: #a5d7ff; --deep: #63b2f7; --button: #052452; --on: #fff; }
+.book { --above: #84c8ff; --field: #ffb257; --ink: #421804; --pale: #ffc682; --deep: #fb9c3c; --button: #421804; --on: #fff; }
+.end { --above: #ffb257; --field: #1c1140; --ink: #fff; --pale: #2b1a5c; --deep: #36216f; --button: #fff; --on: #1c1140; }
+/* Coming in through a drop, the drips would only be in the way: the page starts under them. */
+.cast { --skip: 92; }
+.tv, .book { --skip: 118; }
+
+.field .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); align-items: center; gap: clamp(24px, 4vw, 72px); }
+.tv .wrap { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+.tv .copy { order: 2; }
+.copy { position: relative; z-index: 1; }
+.what { font: 600 clamp(23px, 2.1vw, 31px)/1.22 "Sans", system-ui, sans-serif; margin-top: clamp(16px, 1.7vw, 24px); max-width: 17em; text-wrap: balance; }
+.more { margin-top: 14px; font-size: clamp(18px, 1.4vw, 21px); max-width: 27em; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 2.4vw, 34px); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 26px; border-radius: 28px; font: 600 18px/1.2 "Sans", system-ui, sans-serif; text-decoration: none; background: var(--pale); color: var(--ink); transition: border-radius .35s cubic-bezier(.34, 1.5, .64, 1), transform .35s cubic-bezier(.34, 1.5, .64, 1); }
+.button.primary { background: var(--button); color: var(--on); }
+.button:hover { border-radius: 16px; }
+.button:active { transform: scale(.96); }
+
+.device { position: relative; display: block; }
+.cookie { position: absolute; left: 50%; top: 50%; width: 118%; max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); z-index: -1; fill: var(--pale); overflow: visible; }
+.cookie path + path { fill: var(--deep); }
+.cast .device img { width: 112%; max-width: none; margin-left: -6%; }
+.book .device { justify-self: center; width: min(74%, 390px); }
+.book .cookie { width: 198%; }
+.tv .cookie { width: 90%; }
+
+/* The TV: a dark frame and a foot, as flat as everything else. */
+.set { position: relative; }
+.set .frame { background: #15101f; border-radius: clamp(12px, 1.5vw, 22px); padding: clamp(6px, .75vw, 11px); }
+.set img { border-radius: clamp(7px, .85vw, 13px); width: 100%; }
+.set::before { content: ""; display: block; position: absolute; left: 50%; bottom: -5.4%; width: 34%; height: 9%; transform: translateX(-50%); background: #0d0915; border-radius: 0 0 10px 10px; clip-path: polygon(12% 0, 88% 0, 100% 78%, 100% 100%, 0 100%, 0 78%); z-index: -1; }
+
+.arrived .copy, .arrived .device { animation: land .7s cubic-bezier(.22, 1.25, .36, 1) both; }
+.arrived .device { animation-delay: .05s; }
+@keyframes land { from { opacity: 0; transform: translateY(46px) scale(.96); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes roll { from { --turn: -16deg; } to { --turn: 16deg; } }
+    .cookie { animation: roll linear both; animation-timeline: view(); }
+  }
+}
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ------------------------------------------------------------------- the end */
+
+.end { padding-bottom: 56px; }
+.end .wrap { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); }
+.him { -webkit-mask: var(--shape) 50% / contain no-repeat; mask: var(--shape) 50% / contain no-repeat; width: 100%; max-width: 520px; justify-self: center; }
+.end .what { color: #dccdfb; font-weight: 500; }
+.end .what a { color: #fff; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.small { margin: clamp(72px, 8vw, 120px) auto 0; display: block !important; color: #b3a4dc; font-size: 16px; }
+.small p + p { margin-top: 12px; }
+.small a { color: #dccdfb; text-underline-offset: 4px; }
+.small .links a { margin-right: 22px; }
+
+@media (max-width: 860px) {
+  .field .wrap, .tv .wrap, .end .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tv .copy { order: 0; }
+  .field { padding: 186px 0 84px; }
+  .device { margin-top: 34px; }
+  .cast .device img { width: 116%; margin-left: -8%; }
+  .set { margin: 44px -10px 0; }
+  .book .device { width: 66%; margin-top: 60px; }
+  .cookie, .tv .cookie { width: 124%; }
+  .cast { --skip: 70; } .tv, .book { --skip: 84; }
+  .end .copy { order: -1; }
+  .him { max-width: 340px; }
+  .actions { flex-wrap: nowrap; } .actions .button { flex: 1 1 auto; padding: 12px 14px; font-size: 17px; } .end .actions { flex-wrap: wrap; }
+}
+@media (max-aspect-ratio: 98/100) { .hero { background-image: url(pics/hero-tall.webp); } .hero { min-height: 560px; } h1 { font-size: min((100vw - max(48px, 11vw)) / 4.34, 15vh, 190px); white-space: normal; max-width: 5em; } .hero .wrap { padding-top: clamp(22px, 5vh, 64px); } .lede { font-size: clamp(18px, 2.7vw, 30px); max-width: 15.5em; } }
+@media (max-aspect-ratio: 98/100) and (min-width: 600px) { .hero { background-image: url(pics/hero-mid.webp); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .arrived .copy, .arrived .device { animation: none; } }
