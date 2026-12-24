@@ -44,8 +44,10 @@ button { font: inherit; color: inherit; }
 .sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
 .room.outside .sky { opacity: 1; }
 
-/* Everything that stands somewhere is placed in the same 1000 by 760. */
-.scene, .disc { --w: min(63vw, 116vh); position: absolute; right: max(1.5vw, calc((100vw - 1640px) / 2)); bottom: 6.5%; width: var(--w); height: calc(var(--w) * .76); }
+/* Everything that stands somewhere is placed in the same 1000 by 760. The last
+   two sizes keep the cat's ears under the links at the top in a low window, and
+   the TV off the headline in a very wide one. */
+.scene, .disc { --w: min(63vw, 116vh, 122vh - 86px, 1130px); position: absolute; right: max(1.5vw, calc((100vw - 1640px) / 2)); bottom: 6.5%; width: var(--w); height: calc(var(--w) * .76); }
 .disc { bottom: calc(6.5% / -.87); overflow: visible; transition: opacity .8s; }
 .disc circle { fill: var(--disc); }
 .disc .in { fill: var(--disc-in); }
@@ -206,8 +208,10 @@ pre { position: relative; margin: 14px 0 0; background: #1b49c4; border-radius: 
 
 /* --------------------------------------------------- a phone, or a narrow window */
 
-/* A shorter window: a smaller remote, and less between the lines. */
-@media (max-height: 760px) and (min-width: 861px) { .hand { scale: .8; bottom: -77px; } }
+/* A shorter window: a smaller remote that stays under the text, and less
+   between the lines. */
+@media (max-height: 850px) and (min-width: 861px) { .hand { scale: .8; bottom: -77px; } }
+@media (max-height: 760px) and (min-width: 861px) { .hand { scale: .7; bottom: -67px; } }
 @media (max-height: 690px) and (min-width: 861px) {
   .hand { scale: .62; bottom: -58px; }
   .say { top: 13.500vh; }
@@ -218,6 +222,7 @@ pre { position: relative; margin: 14px 0 0; background: #1b49c4; border-radius: 
   .say .button { min-height: 44px; }
 }
 @media (max-width: 1180px) and (min-width: 861px) { .say .button { padding: 0 18px; font-size: 15px; } }
+@media (max-width: 1000px) and (min-width: 861px) { .hand { scale: .62; bottom: -58px; } }
 @media (max-width: 860px) {
   .stage { height: calc(56.250vw + 176px); z-index: 2; }
   .wall { bottom: 30px; } .floor { height: 30px; }
