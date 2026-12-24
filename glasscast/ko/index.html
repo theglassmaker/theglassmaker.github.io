@@ -75,10 +75,10 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 data-ink><span class="only-material">머티리얼<br>글라스</span><span class="only-sea">씨<br>글라스</span></h1>
-        <p class="lede" data-ink>GlassCast는 안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱이에요. <span class="only-material">2.7에서 모습이 완전히 달라졌어요. 색은 평평하고 밝게, 화면 위에 떠 있는 건 모두 진짜 유리로요.</span><span class="only-sea">조용한 모습은 이래요. 종이 같은 화면에 커버의 색이 은은하게 번지고, 버튼은 바닷가에서 주운 유리 조각 같아요.</span></p>
+        <p class="lede" data-ink>GlassCast는 안드로이드 휴대폰과 Google TV를 위한 무료 팟캐스트 앱이에요. <span class="only-material">색은 평평하고 밝게, 화면 위에 떠 있는 건 모두 진짜 유리로 만들었어요. 그리고 이제, 손끝이 닿으면 녹아요.</span><span class="only-sea">조용한 모습은 이래요. 종이 같은 화면에 커버의 색이 은은하게 번지고, 버튼은 바닷가에서 주운 유리 조각 같아요.</span></p>
         <div class="actions">
           <a class="button primary" data-ink href="https://github.com/theglassmaker/GlassCast-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>안드로이드용 다운로드</a>
-          <button class="button" type="button" data-ink data-film><svg aria-hidden="true"><use href="#i-play"/></svg>영상 보기</button>
+          <button class="button" type="button" data-ink data-film="glasscast-2.7"><svg aria-hidden="true"><use href="#i-play"/></svg>영상 보기</button>
         </div>
         <p class="hint" data-ink>이 유리 조각은 움직여요. 끌어서 아무 데나 올려 보세요.</p>
       </div>
@@ -130,10 +130,36 @@
       </div>
     </section>
 
+    <section class="field yours" id="covers" data-tone="gray" data-tab="color">
+      <div class="pour" aria-hidden="true"><svg class="ck ck-9"><use href="#ck9"/></svg><svg class="ck ck-10"><use href="#ck7"/></svg></div>
+      <div class="wrap split">
+        <div class="phone" style="--w: clamp(270px, 28vw, 390px)">
+          <svg class="ck behind" aria-hidden="true"><use href="#ck8"/></svg>
+          <i class="key"></i><i class="key long"></i>
+          <div class="bezel"><div class="screen">
+            <img class="came" src="../shots/cover-came.webp" data-sea="../shots/sea/cover-came.webp" alt="Cereal for Dinner라는 프로그램. 원래 커버가 회색 마이크 사진이라 화면도 회색이에요" width="640" height="1387" loading="lazy">
+            <img class="mine" src="../shots/cover-mine.webp" data-sea="../shots/sea/cover-mine.webp" alt="커버를 다시 그린 뒤의 같은 화면. 커다란 시리얼 그릇 뒤에 두 친구가 있고, 화면도 그 색을 입었어요" width="640" height="1387" loading="lazy">
+            <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+          </div></div>
+        </div>
+        <div class="copy">
+          <h2>어떤 프로그램이든, 내가 만든 커버로.</h2>
+          <p>커버가 회색이면 화면도 온통 회색이에요. 설정에서 마음에 드는 그림을 고르거나, 원래 커버를 다시 그려 달라는 프롬프트와 함께 쓰던 AI 앱으로 보내 보세요. 커버를 바꾸면 화면 전체가 따라 바뀌어요. Google로 로그인하면 다른 휴대폰과 TV에서도요.</p>
+          <div class="segments" role="radiogroup" aria-label="커버">
+            <button type="button" role="radio" aria-checked="true" data-cover="came">원래 커버</button>
+            <button type="button" role="radio" aria-checked="false" data-cover="mine">다시 그린 커버</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="field menus" id="menus" data-tone="mint" data-tab="menus">
       <div class="wrap">
-        <h2>누른 자리에서 메뉴가 녹아 나와요.</h2>
-        <div class="pair">
+        <h2>누른 자리에서 모든 게 녹아 나와요.</h2>
+        <div class="actions">
+          <button class="button" type="button" data-film="glasscast-2.7.5"><svg aria-hidden="true"><use href="#i-play"/></svg>15초 영상으로 보기</button>
+        </div>
+        <div class="pair trio-up">
           <figure>
             <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
               <svg class="ck behind one" aria-hidden="true"><use href="#ck8"/></svg>
@@ -144,6 +170,17 @@
               </div></div>
             </div>
             <figcaption><strong>점 세 개를 누르면</strong> 버튼에서 메뉴가 흘러나와요. 닫으면 다시 버튼 속으로 흘러들어가요.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
+              <svg class="ck behind mid" aria-hidden="true"><use href="#ck9"/></svg>
+              <i class="key"></i><i class="key long"></i>
+              <div class="bezel"><div class="screen">
+                <video class="clip" muted loop playsinline preload="none" poster="../clips/player.webp" data-src="../clips/player.mp4" width="640" height="1387" aria-label="미니 플레이어가 한 동작으로 큰 플레이어가 됐다가 다시 돌아가요"></video>
+                <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+              </div></div>
+            </div>
+            <figcaption><strong>미니 플레이어를 누르면</strong> 한 동작으로 큰 플레이어가 돼요. 커버와 제목, 재생 막대, 재생 버튼까지 모두 제자리로 옮겨 가요.</figcaption>
           </figure>
           <figure>
             <div class="phone" style="--w: clamp(250px, 26vw, 350px)">
@@ -221,7 +258,7 @@
           <article class="tile latest">
             <div class="text">
               <h3>새 에피소드를 한 목록에.</h3>
-              <p>왼쪽으로 밀면 다운로드, 오른쪽으로 밀면 들은 에피소드로 표시돼요.</p>
+              <p>에피소드를 밀면 옆에서 방울이 떨어져 나와요. 왼쪽으로 밀면 다운로드, 오른쪽으로 밀면 들은 에피소드로 표시돼요.</p>
             </div>
             <div class="phone drop">
               <div class="bezel"><div class="screen">
@@ -263,7 +300,7 @@
     <section class="field tv" id="tv" data-tone="night" data-tab="tv">
       <div class="wrap">
         <h2>TV에서도 만나요.</h2>
-        <p class="intro">같은 앱을 Google TV에 설치하면 리모컨에 맞춘 전용 화면이 나와요. 휴대폰으로 코드를 스캔해 로그인하면 듣던 곳부터 TV에서 이어져요.</p>
+        <p class="intro">같은 앱을 Google TV에 설치하면 리모컨에 맞춘 전용 화면이 나와요. 휴대폰으로 코드를 스캔해 로그인하면 듣던 곳부터 TV에서 이어져요. TV에서도 보관함 뒤로 날씨가 살아 움직여요.</p>
         <div class="set">
           <img src="../shots/tv.webp" alt="TV에 띄운 GlassCast. 보관함 뒤로 노을이 지고 옆에는 유리 바가 있어요" width="1600" height="900" loading="lazy">
         </div>
@@ -292,7 +329,7 @@
         <div class="columns">
           <div>
             <h3>내 데이터</h3>
-            <p>무엇을 듣는지는 내 휴대폰에만 남고, 분석도 추적도 하지 않아요. Google로 로그인하면 구독한 프로그램과 재생 위치, 북마크, 기록이 내 Google Drive의 파일 하나에 보관되어 어느 휴대폰과 TV에서든 이어져요. 제가 운영하는 서버는 듣는 분들이 나눈 대본을 보관하는 곳 하나뿐이에요. 대본을 열 때 어떤 에피소드인지만 묻고, 누가 묻는지는 알리지 않아요. 자세한 내용은 <a href="../privacy/">개인정보 처리방침(영문)</a>에서 볼 수 있어요.</p>
+            <p>무엇을 듣는지는 내 휴대폰에만 남고, 분석도 추적도 하지 않아요. Google로 로그인하면 구독한 프로그램과 재생 위치, 북마크, 기록, 커버가 내 Google Drive에 보관되어 어느 휴대폰과 TV에서든 이어져요. 제가 운영하는 서버는 듣는 분들이 나눈 대본을 보관하는 곳 하나뿐이에요. 대본을 열 때 어떤 에피소드인지만 묻고, 누가 묻는지는 알리지 않아요. 자세한 내용은 <a href="../privacy/">개인정보 처리방침(영문)</a>에서 볼 수 있어요.</p>
           </div>
           <div>
             <h3>그 밖의 기능</h3>
@@ -331,7 +368,7 @@
       <a class="mini-card" href="https://github.com/theglassmaker/GlassCast-for-Android/releases/latest" aria-label="안드로이드용 GlassCast 다운로드">
         <span class="mini-row">
           <span class="mini-text">
-            <span class="mini-title">GlassCast 2.7</span>
+            <span class="mini-title">GlassCast 2.7.5</span>
             <span class="mini-sub">안드로이드용 무료 앱</span>
             <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
           </span>
@@ -354,9 +391,9 @@
     </nav>
   </div>
 
-  <dialog class="film" aria-label="GlassCast 2.7 영상">
+  <dialog class="film" aria-label="GlassCast 영상">
     <button class="film-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <video controls playsinline preload="none" poster="../clips/film.webp" width="1080" height="1350"></video>
+    <video controls playsinline preload="none" poster="../clips/glasscast-2.7.webp" width="1080" height="1350"></video>
   </dialog>
 
   <script type="application/json" id="words">{"Clear Sky":"맑음","Rain":"비","Storm":"뇌우","Snow":"눈","Sunrise":"일출","Sunset":"노을","Lemon Grove":"레몬밭","Wildflowers":"들꽃"}</script>

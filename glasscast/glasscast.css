@@ -186,13 +186,32 @@ html:not(.has-glass) .hint { visibility: hidden; }
 .screen .leaving { animation: leave 0.5s forwards; z-index: 1; }
 @keyframes leave { to { opacity: 0; } }
 
-/* ---- menus ---- */
+/* ---- a cover of your own: gray, until the new one drops in and colors
+   everything. .pour is the same field in the new color, and page.js opens it
+   from the cover in the shape of a drop. ---- */
+.yours { --ground: #d3d2cc; --ink: #33322e; transition: color 0.45s 0.2s; }
+.yours, .yours::before { background: #d3d2cc; }
+.pour { position: absolute; inset: -27px 0 0; overflow: hidden; z-index: -1; pointer-events: none; visibility: hidden; background: #ffcb5e; -webkit-mask: linear-gradient(#000 0 0) 0 27px / 100% 100% no-repeat, var(--wave) center top / 220px 30px repeat-x; mask: linear-gradient(#000 0 0) 0 27px / 100% 100% no-repeat, var(--wave) center top / 220px 30px repeat-x; }
+.yours .screen .mine { visibility: hidden; }
+.yours:is(.colored, .pouring) :is(.pour, .screen .mine) { visibility: visible; }
+.yours.colored { --ground: #ffcb5e; --ink: #0e3a47; }
+.yours .behind { --c: #c3c2ba; transition: color 0.5s 0.1s; }
+.yours.colored .behind { --c: #ff9a73; }
+html:not([data-look="sea"]) .yours.colored .bar { color: #fff; }
+.ck-9 { --c: #ffdf97; width: min(56vw, 800px); height: min(56vw, 800px); right: -12%; bottom: -26%; }
+.ck-10 { --c: #ffdf97; width: min(30vw, 420px); height: min(30vw, 420px); left: -8%; top: -10%; }
+
+/* ---- everything melts ---- */
 .menus { --ground: #b4e8cb; --ink: #0a3527; }
 .menus .one { --c: #fbe28c; }
+.menus .mid { --c: #c9b2f7; }
 .menus .two { --c: #ffadb9; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); margin-top: clamp(44px, 5vw, 76px); }
 figure { margin: 0; }
 .pair .phone { margin: 0 auto; }
+.trio-up { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
+.trio-up .phone { --w: clamp(200px, 23vw, 330px) !important; }
+.trio-up .behind { width: 142%; left: -21%; }
 figcaption { max-width: 23em; margin: 28px auto 0; font-size: clamp(18px, 1.5vw, 21px); }
 figcaption strong { font-weight: 600; }
 .pair figcaption { padding-left: 4px; }
@@ -396,6 +415,7 @@ footer .small { margin-top: 14px; font-weight: 400; opacity: 0.7; }
 
 .dock[data-tone="butter"] { --bar: rgba(66, 20, 52, 0.62); --bar-ink: #fff1f4; --lit: #ff9fb0; --lit-ink: #3b1230; }
 .dock[data-tone="lemon"] { --bar: rgba(74, 56, 16, 0.6); --bar-ink: #fff6dc; --lit: #f6d877; --lit-ink: #3b2c05; }
+.dock[data-tone="gray"] { --bar: rgba(66, 65, 60, 0.6); --bar-ink: #fbfaf6; --lit: #dddbd2; --lit-ink: #33322e; }
 .dock[data-tone="aqua"] { --bar: rgba(6, 62, 75, 0.6); --bar-ink: #e9fbff; --lit: #58daf3; --lit-ink: #04323d; }
 .dock[data-tone="show"] { --bar: var(--show-bar); --bar-ink: #fff; --lit: var(--show-lit); --lit-ink: var(--show-ink); }
 .dock[data-tone="mint"] { --bar: rgba(10, 68, 50, 0.6); --bar-ink: #ecfff5; --lit: #7fe0b2; --lit-ink: #04301f; }
@@ -439,6 +459,10 @@ footer .small { margin-top: 14px; font-weight: 400; opacity: 0.7; }
   .ck-4 { width: 26vw; height: 26vw; left: auto; right: 5%; top: 84px; }
   .ck-5 { width: 36vw; height: 36vw; left: 54%; top: calc(74px + 26vw); }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .trio-up .phone { --w: clamp(250px, 26vw, 350px) !important; }
+  .trio-up .behind { width: 172%; left: -36%; }
+  .ck-9 { width: 120vw; height: 120vw; right: -50%; bottom: -8%; }
+  .ck-10 { width: 80vw; height: 80vw; left: -40%; top: -6%; }
   .pair figcaption { text-align: center; }
   .covers { grid-template-columns: repeat(4, minmax(0, 84px)); }
   .columns { grid-template-columns: minmax(0, 1fr); }

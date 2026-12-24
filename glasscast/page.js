@@ -66,7 +66,7 @@
 
   // ---- Frosted and Liquid: the same scroll under both, so only the glass changes ----
   const frosted = $(".clip.frosted"), liquid = $(".clip.liquid");
-  choices($(".segments"), (b) => {
+  choices($(".glass .segments"), (b) => {
     liquid.currentTime = frosted.currentTime;
     if (!still.matches) { frosted.play().catch(() => {}); liquid.play().catch(() => {}); }
     $(".screen[data-finish]").dataset.finish = b.dataset.finish;
@@ -113,6 +113,60 @@
     swap(screen, showPicture);
   });
   addEventListener("glasscast:look", () => { colored(current); swap(screen, showPicture); });
+
+  // ---- a cover of your own ----
+  // The new cover drops onto the old one and spreads from there, in the app's
+  // cookie shape, over the phone and the whole field behind it. It does so by
+  // itself the first time you get there, and then it's yours to turn.
+  const yours = $(".yours"), pour = $(".pour", yours), mine = $(".screen .mine", yours), sides = $(".segments", yours);
+  function edge(cx, cy, size, turn) {
+    const pts = [];
+    for (let i = 0; i < 96; i++) {
+      const a = (2 * Math.PI * i) / 96, r = size * (1 + 0.07 * Math.cos(7 * a + turn) + 0.03 * Math.cos(3 * a - 1.1 - turn));
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)}px ${(cy + r * Math.sin(a)).toFixed(1)}px`);
+    }
+    return `polygon(${pts.join(",")})`;
+  }
+  let pouring = [];
+  function color(on) {
+    pouring.forEach((a) => a.cancel());
+    pouring = [];
+    yours.classList.toggle("colored", on);
+    yours.dataset.tone = on ? "lemon" : "gray";
+    dispatchEvent(new Event("glasscast:tone"));
+    if (still.matches || !pour.animate) return;
+    // Where it lands: the middle of the cover, in the page and in each layer.
+    const shown = mine.getBoundingClientRect(), x = shown.left + shown.width / 2, y = shown.top + shown.height * 0.17;
+    const all = pour.getBoundingClientRect(), far = Math.hypot(Math.max(x - all.left, all.right - x), Math.max(y - all.top, all.bottom - y)) / 0.88;
+    yours.classList.add("pouring");
+    pouring = [pour, mine].map((e) => {
+      const box = e.getBoundingClientRect(), steps = [];
+      for (let i = 0; i <= 16; i++) steps.push({ clipPath: edge(x - box.left, y - box.top, far * (i / 16) ** 1.6, 0.5 + (1.4 * i) / 16) });
+      return e.animate(on ? steps : steps.reverse(), { duration: on ? 1000 : 760, easing: on ? "cubic-bezier(0.3, 0.1, 0.5, 1)" : "cubic-bezier(0.5, 0, 0.6, 1)", fill: "both" });
+    });
+    const these = pouring;
+    Promise.all(these.map((a) => a.finished)).then(() => {
+      if (pouring !== these) return;
+      yours.classList.remove("pouring");
+      these.forEach((a) => a.cancel());
+      pouring = [];
+    }, () => {});
+  }
+  let turned = false;
+  choices(sides, (b) => {
+    const on = b.dataset.cover === "mine";
+    turned = true;
+    if (on !== yours.classList.contains("colored")) color(on);
+  });
+  new IntersectionObserver(([e], me) => {
+    if (!e.isIntersecting) return;
+    me.disconnect();
+    // Both pictures have to be there first.
+    Promise.all($$(".screen img", yours).map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => setTimeout(() => {
+      if (turned) return;
+      $('[data-cover="mine"]', sides).click();
+    }, still.matches ? 0 : 900));
+  }, { threshold: 0.45 }).observe($(".screen", yours));
 
   // ---- the sky behind the app ----
   // name, the page's ink over it, the bars' colors, moving or not, and whether the phone's clock is white
@@ -214,11 +268,16 @@
 
   // ---- the video ----
   const film = $("dialog.film"), movie = $("video", film);
-  $("[data-film]").addEventListener("click", () => {
-    if (!movie.src) movie.src = base + "clips/glasscast-2.7.mp4";
+  $$("[data-film]").forEach((b) => b.addEventListener("click", () => {
+    const src = `${base}clips/${b.dataset.film}`;
+    if (movie.dataset.film !== b.dataset.film) {
+      movie.dataset.film = b.dataset.film;
+      movie.poster = src + ".webp";
+      movie.src = src + ".mp4";
+    }
     film.showModal();
     movie.play().catch(() => {});
-  });
+  }));
   const shut = () => { movie.pause(); film.close(); };
   $(".film-close").addEventListener("click", shut);
   film.addEventListener("click", (e) => { if (e.target === film) shut(); });
