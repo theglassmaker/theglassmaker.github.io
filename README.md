@@ -1,2 +1,3 @@
-# anixitea.github.io
-theglassmaker's site: GlassCast's and GlassBook's home pages and privacy policies
+# theglassmaker.github.io
+
+theglassmaker's site: the home pages of GlassCast, GlassTV and GlassBook, and their privacy policies.
