@@ -29,7 +29,7 @@
       <p>The shows you follow and your folders, your episodes, where you are in each one, your bookmarks and their notes, your queue, your downloads, your listening history and the time History counts, and your settings are all stored on your device. Uninstalling the app deletes them.</p>
       <p>If you turn on Skip Ads, the app goes through the audio of your downloaded episodes on your device to find ads that repeat across episodes and shows. That happens entirely on your device, and nothing about it is sent anywhere.</p>
       <p>If you add a Groq or Deepgram key, it’s kept encrypted on your phone, and it’s left out of backup files.</p>
-      <p>If you give a folder a cover, the app keeps a small square copy of the picture you chose. It only reads the one picture you pick, with Android’s photo picker, and has no access to the rest of your photos.</p>
+      <p>If you give a folder or a show a cover of your own, the app keeps a square copy of the picture you chose. It only reads the one picture you pick, with Android’s photo picker, and has no access to the rest of your photos.</p>
       <p>If the app crashes or stops responding, a report is saved on your phone. It’s only sent anywhere if you choose to share it yourself from Settings, using whichever app you pick.</p>
       <p>A backup file is saved wherever you choose to save it.</p>
 
@@ -41,7 +41,8 @@
         <li><strong>Apple’s podcast directory.</strong> When you search for a show or open Discover, the app asks Apple’s public iTunes Search API for results. It sends your search words, or asks for the top shows in a category, and says which country’s charts to use. The country is the one you pick, or the one your mobile network, SIM or time zone points to. Discover works out its suggestions on your phone; your list of shows isn’t sent.</li>
         <li><strong>GlassCast cloud.</strong> A small server of mine that holds shared transcripts. See below.</li>
         <li><strong>Groq or Deepgram, only with a key of your own.</strong> See below.</li>
-        <li><strong>Open-Meteo, only for the weather background.</strong> See below.</li>
+        <li><strong>Open-Meteo, and ipwho.is on a TV, only for the weather background.</strong> See below.</li>
+        <li><strong>An AI app of yours, only if you ask it for a cover.</strong> In Settings, under Covers, you can send a show’s cover and a written prompt to an app you pick from Android’s share menu, the way you’d share any picture. GlassCast doesn’t talk to any AI service for this itself. What the app you pick does with the picture is up to its own terms.</li>
         <li><strong>GitHub.</strong> The app checks GitHub for new versions of GlassCast and downloads updates from there.</li>
         <li><strong>gPodder or Nextcloud, only if you set it up.</strong> If you turn on sync, the app sends your subscriptions and episode progress to the server you choose, signed in with the details you enter. Your password is kept encrypted on your phone.</li>
         <li><strong>Cast devices.</strong> When you cast, the episode’s address and details go to the Chromecast or Google TV you choose.</li>
@@ -62,6 +63,7 @@
       <h2>Weather</h2>
       <p>If you choose the weather background, the app asks Open-Meteo what the sky is doing, once an hour at most. It sends the place rounded to a tenth of a degree, which is about 10 km (6 miles), not your exact position.</p>
       <p>It only reads your location if you allow it. You can type a town instead, and then your search for that town is what’s sent. The name of the place comes from your phone’s own maps service.</p>
+      <p>A TV can’t tell where it is, so there the app asks ipwho.is about where your internet connection is, once a day at most. Like any website, ipwho.is can see your IP address. If you type a town instead, it isn’t asked again.</p>
       <p>With any other background, or none, none of this happens.</p>
 
     </section>
@@ -70,10 +72,10 @@
       <p>Signing in is optional. It keeps your library the same on every phone and TV you use.</p>
       <p>On Google TV you sign in with your phone: the TV shows a QR code and a short code, and you approve it there. The TV then keeps a sign-in token from Google in the app’s private storage, so it can sync until you sign out.</p>
       <h3>What GlassCast asks Google for</h3>
-      <p>One permission: <code>https://www.googleapis.com/auth/drive.file</code>, shown by Google as “See, edit, create, and delete only the specific Google Drive files you use with this app”. It lets GlassCast keep one file of its own in your Google Drive, called GlassCast library.json. GlassCast can’t see, open or change any of your other files.</p>
+      <p>One permission: <code>https://www.googleapis.com/auth/drive.file</code>, shown by Google as “See, edit, create, and delete only the specific Google Drive files you use with this app”. It lets GlassCast keep files of its own in your Google Drive: one called GlassCast library.json, and, if you’ve given shows covers of your own, a folder with those called GlassCast covers. GlassCast can’t see, open or change any of your other files.</p>
       <p>Versions 1.8 to 2.0 kept that file in a hidden folder instead, with the permission <code>https://www.googleapis.com/auth/drive.appdata</code>. If you gave that permission to one of those versions, the app reads the old file when there’s no GlassCast library.json in your Drive yet, to move your library over. It never asks for that permission again.</p>
       <h3>What’s stored there</h3>
-      <p>One file with the shows you follow (their feed addresses, and when you followed or unfollowed them) and the folders you’ve put them in, any folder covers you’ve chosen, which episodes you’ve played and where you are in them, your bookmarks and their notes, your queue, your listening history and the time it counts, the app’s settings, and your Groq or Deepgram key if you added one, so transcripts work on your other devices too. It’s in your Google account, not on a server of mine.</p>
+      <p>One file with the shows you follow (their feed addresses, and when you followed or unfollowed them) and the folders you’ve put them in, any folder covers you’ve chosen, which episodes you’ve played and where you are in them, your bookmarks and their notes, your queue, your listening history and the time it counts, the app’s settings, and your Groq or Deepgram key if you added one, so transcripts work on your other devices too. It’s in your Google account, not on a server of mine. The covers you’ve chosen for shows are pictures in the folder next to it, so they’re on your other devices too.</p>
       <h3>Your name, email address and photo</h3>
       <p>The app reads these from your Google account so Settings can show which account you’re signed in with. They stay on your device.</p>
       <h3>How it’s used</h3>
@@ -86,7 +88,7 @@
       <h3>Signing out and deleting</h3>
       <ul>
         <li>Sign out in Settings to remove GlassCast’s access to your Google account. Your library stays on the device, and the copy in your Drive stays there for the next time you sign in.</li>
-        <li>To delete that copy, delete GlassCast library.json from your Google Drive. If you signed in with version 2.0 or earlier, an older copy may also be in the hidden folder: open Google Drive on the web, go to Settings, then Manage apps, find GlassCast, and choose Delete hidden app data.</li>
+        <li>To delete that copy, delete GlassCast library.json and the GlassCast covers folder from your Google Drive. If you signed in with version 2.0 or earlier, an older copy may also be in the hidden folder: open Google Drive on the web, go to Settings, then Manage apps, find GlassCast, and choose Delete hidden app data.</li>
         <li>You can also remove GlassCast’s access at any time from <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
       </ul>
 
