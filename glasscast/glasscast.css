@@ -323,7 +323,8 @@ footer { margin-top: 110px; font-size: 16px; }
 footer p { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-weight: 600; }
 footer a { text-decoration: none; }
 footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-footer .small { margin-top: 14px; font-weight: 400; opacity: 0.7; }
+footer .small { display: block; margin: 14px auto 0; padding: 0 22px; max-width: 46em; text-align: center; text-wrap: balance; font-weight: 400; opacity: 0.7; }
+footer .small a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- the privacy page: a sheet of color to each part ---- */
 .policy main { width: min(860px, 100% - 44px); padding: clamp(40px, 7vw, 96px) 0 96px; }

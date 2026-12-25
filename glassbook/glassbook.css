@@ -269,7 +269,8 @@ footer { margin-top: 90px; font-size: 16px; }
 footer p { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-weight: 600; }
 footer a { text-decoration: none; }
 footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-footer .small { margin-top: 14px; font-weight: 400; opacity: 0.7; }
+footer .small { display: block; margin: 14px auto 0; padding: 0 22px; max-width: 46em; text-align: center; text-wrap: balance; font-weight: 400; opacity: 0.7; }
+footer .small a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- the video ---- */
 .film { padding: 0; border: 0; background: none; width: min(1280px, 94vw, calc(86svh * 16 / 9)); max-width: none; max-height: none; margin: auto; overflow: visible; }
