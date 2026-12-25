@@ -348,6 +348,22 @@ footer .small a { text-decoration: underline; text-underline-offset: 3px; }
 .card.mint { --c: #b4e8cb; --i: #0a3527; }
 .card.pink { --c: #ffc2cc; --i: #43101f; }
 
+/* ---- for podcasters: the same sheets, with a phone beside the words ---- */
+.makers main { width: min(1080px, 100% - 44px); }
+.makers h1 { font-size: clamp(56px, min(17vw, 5vw + 90px), 150px); }
+.makers .short { max-width: 30em; }
+.makers .card { scroll-margin-top: 24px; }
+.makers .with { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 6vw, 84px); align-items: center; }
+.makers .phone { --w: clamp(220px, 25vw, 300px); }
+.makers pre { margin: 24px 0 0; padding: 18px 22px; border-radius: 24px; background: color-mix(in srgb, var(--i) 9%, transparent); overflow-x: auto; }
+.makers pre code { font-size: 15px; line-height: 1.6; overflow-wrap: normal; }
+@media (max-width: 860px) {
+  .makers .with { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .makers .phone { --w: min(270px, 74vw); justify-self: center; }
+  .makers pre { padding: 14px 16px; border-radius: 20px; }
+  .makers pre code { font-size: 12px; }
+}
+
 /* ---- the video ---- */
 .film { padding: 0; border: 0; background: none; max-width: none; max-height: none; width: min(92vw, calc(88svh * 0.8)); margin: auto; overflow: visible; }
 .film video { width: 100%; border-radius: 34px; background: #1b0d18; }

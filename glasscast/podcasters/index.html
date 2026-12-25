@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlassCast for podcasters: chapters and transcripts</title>
+  <meta name="description" content="The Podcasting 2.0 tags GlassCast reads from your show’s feed, and what your listeners see.">
+  <meta name="theme-color" content="#fbe28c">
+  <link rel="icon" href="../../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theglassmaker.github.io/glasscast/podcasters/">
+  <meta property="og:title" content="GlassCast for podcasters">
+  <meta property="og:description" content="The Podcasting 2.0 tags GlassCast reads from your show’s feed, and what your listeners see.">
+  <meta property="og:image" content="https://theglassmaker.github.io/glasscast/og-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thegIassmaker">
+  <link rel="preload" href="../fonts/display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../glasscast.css">
+  <link rel="stylesheet" href="../sea.css">
+  <script>
+    // Follows the look picked on GlassCast's page.
+    try { if (localStorage.getItem("glasscast-look") === "sea") document.documentElement.dataset.look = "sea"; } catch (e) { /* the usual look, then */ }
+  </script>
+</head>
+<body class="policy makers">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bars" viewBox="0 0 92 18"><g fill="currentColor"><g transform="translate(0 2)"><rect y="9" width="3.4" height="5" rx="1.1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1.1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1.1"/><rect x="15" width="3.4" height="14" rx="1.1"/></g><g transform="translate(27 1.4)"><path d="M10 14.6l2.9-3.5a4.6 4.6 0 0 0-5.8 0zM4.6 8.1l1.6 1.9a6 6 0 0 1 7.6 0l1.6-1.9a8.5 8.5 0 0 0-10.8 0zM1 3.8l1.6 1.9a11.6 11.6 0 0 1 14.8 0L19 3.8a14.1 14.1 0 0 0-18 0z"/></g><g transform="translate(54 1.6)"><rect width="29" height="14" rx="4.6" opacity=".38"/><path d="M4.6 0H22v14H4.6A4.6 4.6 0 0 1 0 9.4V4.6A4.6 4.6 0 0 1 4.6 0z"/><rect x="30.4" y="4.6" width="2.2" height="5" rx="1.1" opacity=".5"/></g></g></symbol>
+  </svg>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../icon.webp" alt="" width="40" height="40">GlassCast</a>
+    <nav aria-label="Site"><a href="../">Back to GlassCast</a></nav>
+  </header>
+  <main class="wrap">
+    <h1>For podcasters</h1>
+    <p class="short">GlassCast reads two Podcasting 2.0 tags. Put them in your show’s feed, and people who listen in GlassCast get your chapters and your transcript. There’s nothing to sign up for.</p>
+    <section class="card pink with" id="chapters">
+      <div>
+        <h2>Chapters</h2>
+        <p>Your chapters get a page of their own in the player. Tap one to jump to it. The one that’s playing fills in as it goes.</p>
+        <pre><code>&lt;podcast:chapters
+  url="https://example.com/1.json"
+  type="application/json+chapters"
+/&gt;</code></pre>
+        <p>GlassCast reads each chapter’s title and start time. If a feed has no chapters file, it looks for times written in the episode’s notes.</p>
+      </div>
+      <div class="phone">
+        <i class="key"></i><i class="key long"></i>
+        <div class="bezel"><div class="screen">
+          <img src="chapters.webp" alt="An episode’s eight chapters in GlassCast, with their start times. The fourth one is playing, and a tenth of its row has filled in." width="822" height="1782">
+          <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+        </div></div>
+      </div>
+    </section>
+    <section class="card lilac with" id="transcript">
+      <div>
+        <h2>Transcripts</h2>
+        <p>Your transcript scrolls along with the episode, and each word lights up as it’s said. Tap a line to hear it, or search the whole episode. If you publish chapters too, their titles stand above the lines they start on.</p>
+        <pre><code>&lt;podcast:transcript
+  url="https://example.com/1.vtt"
+  type="text/vtt"
+/&gt;</code></pre>
+        <p>SRT, WebVTT and Podcasting 2.0 JSON files all work. If you list more than one, GlassCast takes SRT or WebVTT first. When a WebVTT or JSON file says who’s talking, the names are shown. Plain text and HTML are skipped, because they don’t say when each line is spoken.</p>
+        <p>Transcripts work in GlassCast on Google TV too.</p>
+      </div>
+      <div class="phone">
+        <i class="key"></i><i class="key long"></i>
+        <div class="bezel"><div class="screen">
+          <img src="transcript.webp" alt="A transcript in GlassCast. The line being said is dark, with its last letters still lighting up, and the speakers’ names stand above their lines." width="822" height="1782" loading="lazy">
+          <div class="bar"><b>9:41</b><svg aria-hidden="true"><use href="#i-bars"/></svg></div><i class="hole"></i><i class="home"></i>
+        </div></div>
+      </div>
+    </section>
+    <section class="card aqua">
+      <h2>Not showing up?</h2>
+      <p>Tell me which show and episode, on <a href="https://github.com/theglassmaker/GlassCast-for-Android/issues">GlassCast’s GitHub page</a> or on X at <a href="https://x.com/thegIassmaker" rel="me" aria-label="theglassmaker on X">@thegIassmaker</a>.</p>
+    </section>
+    <footer>
+      <p><a href="../">GlassCast</a><a href="../privacy/">Privacy</a><a href="https://github.com/theglassmaker/GlassCast-for-Android">GitHub</a></p>
+      <p class="small">The show in these pictures is made up.</p>
+    </footer>
+  </main>
+</body>
+</html>
