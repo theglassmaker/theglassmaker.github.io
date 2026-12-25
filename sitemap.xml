@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://theglassmaker.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glasscast/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theglassmaker.github.io/glasscast/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://theglassmaker.github.io/glasscast/ko/"/>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glasscast/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theglassmaker.github.io/glasscast/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://theglassmaker.github.io/glasscast/ko/"/>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glasscast/podcasters/</loc>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glasscast/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glassbook/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theglassmaker.github.io/glassbook/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://theglassmaker.github.io/glassbook/ko/"/>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glassbook/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theglassmaker.github.io/glassbook/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://theglassmaker.github.io/glassbook/ko/"/>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glassbook/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://theglassmaker.github.io/glasstv/</loc>
+  </url>
+</urlset>
