@@ -184,6 +184,14 @@
     range.selectNodeContents(h1.lastElementChild);
     const r = range.getBoundingClientRect();
     home = { x: Math.min(r.right - box.left + size * 0.06, W - w * 0.36), y: r.top - box.top + r.height * (ko ? 0.62 : W < 600 ? 0.54 : 0.66) };
+    // And clear of the lines under it: glass over small text only looks like
+    // missing letters.
+    const lede = hero.querySelector(".lede");
+    if (lede) {
+      range.selectNodeContents(lede);
+      const t = range.getBoundingClientRect();
+      if (home.x - w * 0.55 < t.right - box.left) home.y = Math.min(home.y, t.top - box.top - w * 0.46);
+    }
   }
   function step(dt) {
     let to = home, k = 34, c = 9;
