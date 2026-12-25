@@ -77,8 +77,9 @@ h1 { font-size: min(11.2vw, 27vh, 178px); line-height: .92; letter-spacing: -.03
 .cookie { position: absolute; left: 50%; top: 50%; width: 118%; max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); z-index: -1; fill: var(--pale); overflow: visible; }
 .cookie path + path { fill: var(--deep); }
 .cast .device img { width: 112%; max-width: none; margin-left: -6%; }
-.book .device { justify-self: center; width: min(74%, 390px); }
-.book .cookie { width: 198%; }
+.story { position: relative; width: 111%; margin-left: 0; }
+.story img { width: 100%; height: auto; }
+.story img + img { position: absolute; left: 9.77%; top: -.09%; width: 32.06%; }
 .tv .cookie { width: 90%; }
 
 /* The TV: a dark frame and a foot, as flat as everything else. */
@@ -118,7 +119,7 @@ h1 { font-size: min(11.2vw, 27vh, 178px); line-height: .92; letter-spacing: -.03
   .device { margin-top: 34px; }
   .cast .device img { width: 116%; margin-left: -8%; }
   .set { margin: 44px -10px 0; }
-  .book .device { width: 66%; margin-top: 60px; }
+  .story { width: 118%; margin-left: -9%; }
   .cookie, .tv .cookie { width: 124%; }
   .cast { --skip: 70; } .tv, .book { --skip: 84; }
   .end .copy { order: -1; }

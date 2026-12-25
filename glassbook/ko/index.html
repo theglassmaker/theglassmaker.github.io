@@ -3,206 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GlassBook: 책마다, 그만의 색으로</title>
-  <meta name="description" content="GlassBook은 이미 파일로 가지고 있는 오디오북을 위한 안드로이드용 무료 플레이어예요. 플레이어가 커버의 색을 입어요. 광고도, 구독도 없어요.">
-  <meta name="theme-color" content="#fbf5ee">
-  <link rel="icon" href="/glassbook/icon.webp">
+  <title>GlassBook: 휴대폰과 TV로 듣는 이야기 시간</title>
+  <meta name="description" content="GlassBook은 이미 파일로 가지고 있는 오디오북을 위한 무료 안드로이드 플레이어예요. 책마다 다른 색, Material Glass, 그리고 TV까지. 광고도 구독도 없어요.">
+  <meta name="theme-color" content="#8ee3cb">
+  <link rel="icon" href="../../favicon.png">
   <link rel="alternate" hreflang="en" href="https://theglassmaker.github.io/glassbook/">
   <link rel="alternate" hreflang="ko" href="https://theglassmaker.github.io/glassbook/ko/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://theglassmaker.github.io/glassbook/ko/">
-  <meta property="og:title" content="GlassBook: 책마다, 그만의 색으로">
-  <meta property="og:description" content="안드로이드용 무료 오디오북 플레이어. 광고도, 구독도 없어요.">
+  <meta property="og:title" content="GlassBook: 휴대폰과 TV로 듣는 이야기 시간">
+  <meta property="og:description" content="안드로이드 폰과 TV를 위한 무료 오디오북 플레이어. 광고도 구독도 없어요.">
   <meta property="og:image" content="https://theglassmaker.github.io/glassbook/og-ko.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="twitter:site" content="@thegIassmaker">
+  <meta name="twitter:creator" content="@thegIassmaker">
+  <link rel="preload" href="../fonts/story-ko.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/glassbook/campaign.css">
+  <link rel="stylesheet" href="../glassbook.css">
+  <style>@font-face { font-family: "Story KO"; src: url(../fonts/story-ko.woff2) format("woff2"); font-weight: 800; font-display: swap; }</style>
 </head>
 <body class="ko">
-  <header class="hero">
-    <img class="glow" src="/glassbook/shots/player.webp" alt="" aria-hidden="true">
-    <div class="wrap">
-      <div class="top">
-        <a class="brand latin" href="/"><img src="/glassbook/icon.webp" alt="">GlassBook</a>
-        <nav aria-label="사이트">
-          <a class="wide-only" href="/glassbook/privacy/">개인정보 처리방침</a>
-          <a class="latin" href="/glassbook/" lang="en" hreflang="en">English</a>
-        </nav>
-      </div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>책마다,<br>그만의 색으로.</h1>
-          <p class="lede">이미 파일로 가지고 있는 오디오북을 위한 안드로이드용 무료 플레이어. 지금 듣는 책의 커버에서 플레이어가 색을 가져와요. 광고도, 구독도 없어요.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/theglassmaker/GlassBook-for-Android/releases/latest">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              안드로이드용 다운로드
-            </a>
-            <a class="button" href="#features">기능 살펴보기</a>
-          </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="b9" viewBox="0 0 200 200"><path d="M197.6 121.8C196.4 127.2 191.8 132.2 188.3 136.8C184.9 141.4 180 144.6 177 149.2C174 153.9 173.1 159.7 170.4 164.8C167.7 169.8 165.1 176.1 160.7 179.4C156.3 182.8 149.6 183.7 144 185C138.5 186.3 132.6 185.6 127.3 187.2C122 188.9 117.6 192.8 112.3 194.9C107 197 101 200.1 95.5 199.9C89.9 199.6 84.2 196 79.1 193.4C74 190.8 70 186.5 64.9 184.4C59.8 182.2 53.9 182.4 48.4 180.6C43 178.8 36.4 177.4 32.3 173.6C28.2 169.9 26.2 163.4 24 158.1C21.7 152.9 21.4 147 18.9 142C16.3 137.1 11.7 133.5 8.7 128.6C5.7 123.7 1.5 118.4 0.8 112.9C0.1 107.4 2.7 101.1 4.4 95.7C6.1 90.2 9.6 85.5 10.8 80.1C12 74.7 10.8 68.9 11.7 63.2C12.5 57.6 12.8 50.8 15.8 46.1C18.7 41.4 24.8 38.3 29.6 35.2C34.4 32.1 40.1 30.8 44.5 27.4C48.9 24 51.7 18.8 56 15C60.2 11.2 64.8 6.2 70.1 4.6C75.4 2.9 82 4.4 87.7 5.1C93.4 5.8 98.6 8.5 104.2 8.7C109.7 9 115.2 6.8 120.9 6.6C126.6 6.4 133.3 5.6 138.4 7.7C143.6 9.8 147.7 15.2 151.6 19.4C155.5 23.6 157.8 29 161.9 32.7C165.9 36.5 171.5 38.3 176 41.9C180.5 45.4 186.2 49.1 188.8 54C191.3 58.9 191 65.7 191.3 71.4C191.6 77.1 189.9 82.7 190.6 88.2C191.3 93.7 194.4 98.8 195.6 104.3C196.8 109.9 198.8 116.4 197.6 121.8Z"/></symbol><symbol id="b8" viewBox="0 0 200 200"><path d="M196.9 124.7C195.4 130.7 189.7 136.1 185.5 140.9C181.3 145.7 175.4 148.8 171.7 153.7C168 158.6 166.8 165.1 163.3 170.5C159.9 175.9 156.3 182.9 151 186C145.7 189.2 137.9 188.9 131.5 189.4C125.1 189.8 118.8 187.8 112.7 188.7C106.6 189.5 101.2 193.3 94.9 194.7C88.7 196 81.2 198.4 75.3 196.9C69.3 195.4 63.9 189.7 59.1 185.5C54.3 181.3 51.2 175.4 46.3 171.7C41.4 168 34.9 166.8 29.5 163.3C24.1 159.9 17.1 156.3 14 151C10.8 145.7 11.1 137.9 10.6 131.5C10.2 125.1 12.2 118.8 11.3 112.7C10.5 106.6 6.7 101.2 5.3 94.9C4 88.7 1.6 81.2 3.1 75.3C4.6 69.3 10.3 63.9 14.5 59.1C18.7 54.3 24.6 51.2 28.3 46.3C32 41.4 33.2 34.9 36.7 29.5C40.1 24.1 43.7 17.1 49 14C54.3 10.8 62.1 11.1 68.5 10.6C74.9 10.2 81.2 12.2 87.3 11.3C93.4 10.5 98.8 6.7 105.1 5.3C111.3 4 118.8 1.6 124.7 3.1C130.7 4.6 136.1 10.3 140.9 14.5C145.7 18.7 148.8 24.6 153.7 28.3C158.6 32 165.1 33.2 170.5 36.7C175.9 40.1 182.9 43.7 186 49C189.2 54.3 188.9 62.1 189.4 68.5C189.8 74.9 187.8 81.2 188.7 87.3C189.5 93.4 193.3 98.8 194.7 105.1C196 111.3 198.4 118.8 196.9 124.7Z"/></symbol><symbol id="b12" viewBox="0 0 200 200"><path d="M200 100C200 104.2 197.4 108.6 195.8 112.6C194.1 116.6 191.1 120.1 190.1 124.1C189 128.2 189.8 132.7 189.3 137C188.7 141.3 188.7 146.4 186.6 150C184.5 153.6 180.1 156.2 176.7 158.8C173.2 161.5 168.9 163 165.9 165.9C163 168.9 161.5 173.2 158.8 176.7C156.2 180.1 153.6 184.5 150 186.6C146.4 188.7 141.3 188.7 137 189.3C132.7 189.8 128.2 189 124.1 190.1C120.1 191.1 116.6 194.1 112.6 195.8C108.6 197.4 104.2 200 100 200C95.8 200 91.4 197.4 87.4 195.8C83.4 194.1 79.9 191.1 75.9 190.1C71.8 189 67.3 189.8 63 189.3C58.7 188.7 53.6 188.7 50 186.6C46.4 184.5 43.8 180.1 41.2 176.7C38.5 173.2 37 168.9 34.1 165.9C31.1 163 26.8 161.5 23.3 158.8C19.9 156.2 15.5 153.6 13.4 150C11.3 146.4 11.3 141.3 10.7 137C10.2 132.7 11 128.2 9.9 124.1C8.9 120.1 5.9 116.6 4.2 112.6C2.6 108.6 0 104.2 0 100C-0 95.8 2.6 91.4 4.2 87.4C5.9 83.4 8.9 79.9 9.9 75.9C11 71.8 10.2 67.3 10.7 63C11.3 58.7 11.3 53.6 13.4 50C15.5 46.4 19.9 43.8 23.3 41.2C26.8 38.5 31.1 37 34.1 34.1C37 31.1 38.5 26.8 41.2 23.3C43.8 19.9 46.4 15.5 50 13.4C53.6 11.3 58.7 11.3 63 10.7C67.3 10.2 71.8 11 75.9 9.9C79.9 8.9 83.4 5.9 87.4 4.2C91.4 2.6 95.8 0 100 0C104.2 -0 108.6 2.6 112.6 4.2C116.6 5.9 120.1 8.9 124.1 9.9C128.2 11 132.7 10.2 137 10.7C141.3 11.3 146.4 11.3 150 13.4C153.6 15.5 156.2 19.9 158.8 23.3C161.5 26.8 163 31.1 165.9 34.1C168.9 37 173.2 38.5 176.7 41.2C180.1 43.8 184.5 46.4 186.6 50C188.7 53.6 188.7 58.7 189.3 63C189.8 67.3 189 71.8 190.1 75.9C191.1 79.9 194.1 83.4 195.8 87.4C197.4 91.4 200 95.8 200 100Z"/></symbol><symbol id="b7" viewBox="0 0 200 200"><path d="M187.8 147.9C184.4 154.1 176.7 158.5 170.7 162.5C164.6 166.5 157.4 168 151.7 172.1C146 176.1 142.3 182.6 136.5 187C130.8 191.4 124.1 197.3 117.2 198.5C110.3 199.7 102.1 196.4 95.2 194.2C88.3 192 82.6 187.2 75.9 185.3C69.1 183.4 61.8 184.5 54.8 182.8C47.7 181.1 39 179.5 33.7 174.9C28.5 170.3 25.9 161.7 23.3 155C20.7 148.2 20.9 140.8 18.2 134.3C15.5 127.9 10.1 122.8 7.1 116.3C4.1 109.7 -0.2 101.9 0.1 94.9C0.5 87.9 5.5 80.6 9.2 74.3C12.9 68.1 18.8 63.6 22.2 57.5C25.5 51.3 26.1 43.9 29.3 37.5C32.6 31 36 22.8 41.7 18.7C47.4 14.7 56.3 14 63.5 13C70.6 12 77.8 13.9 84.7 12.6C91.6 11.4 97.7 7.3 104.8 5.8C111.9 4.3 120.5 1.9 127.2 3.8C133.9 5.7 140 12.2 145.2 17.2C150.5 22.2 153.5 29 158.8 33.6C164 38.2 171.1 40.4 176.7 45C182.2 49.6 189.5 54.8 192.2 61.3C194.9 67.7 193.5 76.5 192.9 83.7C192.3 91 188.9 97.6 188.6 104.5C188.2 111.5 190.9 118.4 190.8 125.7C190.6 132.9 191.1 141.8 187.8 147.9Z"/></symbol><symbol id="b8b" viewBox="0 0 200 200"><path d="M195.5 129.6C193.7 135.4 187.8 140.5 183.3 145.1C178.9 149.7 172.9 152.5 168.9 157.2C165 161.9 163.4 168.4 159.7 173.6C156 178.8 152.1 185.6 146.7 188.4C141.2 191.3 133.4 190.7 127 190.9C120.6 191 114.4 188.6 108.3 189.2C102.2 189.8 96.5 193.2 90.2 194.3C83.9 195.3 76.3 197.4 70.4 195.5C64.6 193.7 59.5 187.8 54.9 183.3C50.3 178.9 47.5 172.9 42.8 168.9C38.1 165 31.6 163.4 26.4 159.7C21.2 156 14.4 152.1 11.6 146.7C8.7 141.2 9.3 133.4 9.1 127C9 120.6 11.4 114.4 10.8 108.3C10.2 102.2 6.8 96.5 5.7 90.2C4.7 83.9 2.6 76.3 4.5 70.4C6.3 64.6 12.2 59.5 16.7 54.9C21.1 50.3 27.1 47.5 31.1 42.8C35 38.1 36.6 31.6 40.3 26.4C44 21.2 47.9 14.4 53.3 11.6C58.8 8.7 66.6 9.3 73 9.1C79.4 9 85.6 11.4 91.7 10.8C97.8 10.2 103.5 6.8 109.8 5.7C116.1 4.7 123.7 2.6 129.6 4.5C135.4 6.3 140.5 12.2 145.1 16.7C149.7 21.1 152.5 27.1 157.2 31.1C161.9 35 168.4 36.6 173.6 40.3C178.8 44 185.6 47.9 188.4 53.3C191.3 58.8 190.7 66.6 190.9 73C191 79.4 188.6 85.6 189.2 91.7C189.8 97.8 193.2 103.5 194.3 109.8C195.3 116.1 197.4 123.7 195.5 129.6Z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.7c0-1.2 1.3-1.9 2.3-1.3l9.2 6.1c.9.6.9 2 0 2.6l-9.2 6.1c-1 .7-2.3 0-2.3-1.2z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7.4 4.5h1.2A1.9 1.9 0 0 1 10.5 6.400v11.200a1.9 1.9 0 0 1-1.9 1.900H7.400a1.9 1.9 0 0 1-1.900-1.900V6.400A1.9 1.9 0 0 1 7.4 4.500zM15.4 4.500h1.200a1.9 1.9 0 0 1 1.9 1.900v11.200a1.9 1.9 0 0 1-1.9 1.900h-1.200a1.9 1.9 0 0 1-1.900-1.900V6.400a1.9 1.9 0 0 1 1.900-1.900z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" d="M9.500 6h10M9.500 12h10M9.500 18h10"/><path fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" d="M4.600 6h.01M4.600 12h.01M4.600 18h.01"/></symbol></svg>
+  <script id="words" type="application/json">{"line": "{1}개 중 {0}번째 챕터, {2} 남음", "over": "들어 주셔서 고마워요", "play": "페이지 재생", "pause": "일시정지"}</script>
+
+  <header class="hero field" id="top" data-title="이야기 시간" data-cover="lemons" data-tone="rgba(14,58,54,.62)|#eafbf5|#8ee3cb|#0b322e">
+    <div class="blobs"><svg class="blob b4" viewBox="0 0 200 200" aria-hidden="true"><use href="#b7"/></svg><svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b9"/></svg><svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b8"/></svg><svg class="blob b3" viewBox="0 0 200 200" aria-hidden="true"><use href="#b12"/></svg><svg class="blob b5" viewBox="0 0 200 200" aria-hidden="true"><use href="#b8b"/></svg></div>
+    <div class="wrap top">
+      <a class="brand" href="../"><img src="../icon.webp" alt="" width="42" height="42"><span data-ink>GlassBook</span></a>
+      <nav><a href="../privacy/">개인정보</a><a href="../" lang="en">English</a></nav>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span data-ink>이야기</span><span data-ink>시간.</span></h1>
+        <p class="lede" data-ink>GlassBook은 이미 파일로 가지고 있는 오디오북을 듣는 안드로이드 폰·TV용 플레이어예요. 무료이고, 광고도 구독도 없어요.</p>
+        <div class="actions">
+          <a class="button primary" data-ink href="https://github.com/theglassmaker/GlassBook-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>안드로이드용 다운로드</a>
+          <button class="button watch" type="button" data-ink><svg aria-hidden="true"><use href="#i-play"/></svg>영상 보기</button>
         </div>
-        <div class="hero-phone">
-          <span class="bubble one" aria-hidden="true"></span>
-          <span class="bubble two slow" aria-hidden="true"></span>
-          <img class="phone" src="/glassbook/shots/player.webp" alt="커버 색을 입은 GlassBook 플레이어" width="800" height="1666">
-        </div>
+        <p class="hint" data-ink>진짜 유리예요. 끌어서 움직여 보세요.</p>
       </div>
     </div>
+    <div class="scene">
+      <img data-ink src="../shots/scene.webp" alt="TV에서 The Lighthouse Hours를, 휴대폰에서 Too Many Lemons를 재생하는 GlassBook" width="1600" height="1359">
+      <img data-ink class="friend" src="../friend.svg" alt="" width="520" height="560">
+      <button class="friend-button" type="button" aria-label="인사하기"></button>
+    </div>
+    <canvas class="lens" data-mark="../mark.webp" aria-hidden="true"></canvas><div class="lens-grip" aria-hidden="true"></div>
   </header>
-
-  <main class="wrap">
-    <section class="section" id="features">
-      <h2>가지고 있는 책을 위해.</h2>
-      <p class="intro">이미 파일로 가지고 있는 오디오북을 편하게 들을 곳이 필요해서 GlassBook을 만들었어요. 폴더를 고르면 책을 찾아 커버와 챕터까지 채워 줘요.</p>
-      <div class="cards">
-        <article class="card">
-          <img class="glow" src="/glassbook/shots/listen.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>듣던 곳에서 바로 이어서.</h3>
-            <p>지금 듣고 있는 책과 하루 청취 목표, 연속 기록이 있어요.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/listen.webp" alt="듣고 있는 책과 이어 듣기, 오늘의 목표가 보이는 지금 듣기" width="600" height="1249" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glassbook/shots/match.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>커버는 알아서 찾아 줘요.</h3>
-            <p>새 책은 Audible 카탈로그에서 커버와 정보를 알아서 가져와요. 다른 결과나 내 사진을 고를 수도 있어요.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/match.webp" alt="Audible 카탈로그에서 찾은 결과가 보이는 온라인에서 찾기" width="600" height="1249" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glassbook/shots/library.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>보관함은 내 방식대로.</h3>
-            <p>사진으로 커버를 지정하는 컬렉션, 제목, 저자, 장르별 보기, 그리고 두 손가락으로 크게 작게 볼 수 있는 그리드.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/library.webp" alt="컬렉션과 책이 그리드로 보이는 보관함" width="600" height="1249" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glassbook/shots/book2.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>책에 대한 모든 것.</h3>
-            <p>소개, 낭독자, 길이와 챕터를 커버의 색으로 보여 줘요.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/book2.webp" alt="커버 색을 입은 책 페이지" width="600" height="1249" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glassbook/shots/discover.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>다음에 들을 책 찾기.</h3>
-            <p>지금 듣는 책을 바탕으로 추천하고, 미리 듣기도 할 수 있어요.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/discover.webp" alt="듣고 있는 책을 바탕으로 한 추천이 보이는 둘러보기" width="600" height="1249" loading="lazy">
-        </article>
-        <article class="card">
-          <img class="glow" src="/glassbook/icon.webp" alt="" aria-hidden="true">
-          <div class="text">
-            <h3>나에게 맞게.</h3>
-            <p>오리지널, 씨글라스, 글라스 세 가지 모습. 라이트와 다크, 15가지 앱 아이콘.</p>
-          </div>
-          <img class="phone" src="/glassbook/shots/settings.webp" alt="세 가지 모습과 라이트, 다크가 보이는 설정" width="600" height="1249" loading="lazy">
-        </article>
+  <main>
+    <section class="field color" id="color" data-title="책마다 다른 색으로" data-cover="lemons" data-tone="rgba(20,58,116,.62)|#eaf3ff|#ffd94f|#3a2a00">
+      <div class="wrap split">
+        <div class="copy">
+          <h2>책마다 다른 색으로.</h2>
+          <p class="intro">플레이어는 지금 듣는 책의 표지에서 색을 가져오고, 앱 전체가 그 색을 따라가요. 책장에서 한 권 꺼내 보세요.</p>
+          <div class="shelf" role="radiogroup" aria-label="책 고르기"><button class="spine" type="button" role="radio" aria-checked="false" aria-label="The Lighthouse Hours" data-book="lighthouse" data-page="#bcc6f4|#161f4d|#8e9deb" data-tone="rgba(27,45,86,.64)|#eaeeff|#b9c5ff|#101c4c" style="--b:#1b2d56;--t:#fff3d6;--s:#e06a4c;--h:92%;--w:46px"><span>The Lighthouse Hours</span></button><button class="spine" type="button" role="radio" aria-checked="true" aria-label="Too Many Lemons" data-book="lemons" data-page="#a9cfff|#0a2c66|#ffd94f" data-tone="rgba(20,58,116,.62)|#eaf3ff|#ffd94f|#3a2a00" style="--b:#256fd0;--t:#fffaf0;--s:#ffd52e;--h:78%;--w:38px"><span>Too Many Lemons</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="Paper Garden" data-book="paper-garden" data-page="#ffdcd2|#4e1b2c|#ffb199" data-tone="rgba(98,38,50,.6)|#fff0ec|#ffb7a4|#4a1420" style="--b:#f8d9d0;--t:#4a2f6b;--s:#557fed;--h:86%;--w:34px"><span>Paper Garden</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="The Last Orchard" data-book="orchard" data-page="#ffd98f|#43220a|#ffbc4d" data-tone="rgba(82,48,8,.62)|#fff3dc|#ffc45c|#3d2400" style="--b:#f2b041;--t:#5b1f12;--s:#c54d32;--h:95%;--w:48px"><span>The Last Orchard</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="The Cartographer’s Cat" data-book="cat" data-page="#ffd6c2|#1f2f55|#ffb69a" data-tone="rgba(42,60,98,.62)|#eef2ff|#ffb69a|#3c160a" style="--b:#2a4365;--t:#f7cdb8;--s:#f4795c;--h:82%;--w:42px"><span>The Cartographer’s Cat</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="Small Hours, Big City" data-book="small-hours" data-page="#f7bde9|#3a0e45|#ee8bd4" data-tone="rgba(64,16,78,.6)|#ffeafb|#ff9fe0|#430c3c" style="--b:#d158b4;--t:#fff;--s:#ffcf5c;--h:74%;--w:36px"><span>Small Hours, Big City</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="What the Moon Heard" data-book="moon" data-page="#cfbff8|#22104f|#ae96f0" data-tone="rgba(48,28,104,.62)|#f1ecff|#c9b5ff|#26105a" style="--b:#3b2979;--t:#f3ecd9;--s:#a48be0;--h:90%;--w:44px"><span>What the Moon Heard</span></button><button class="spine" type="button" role="radio" aria-checked="false" aria-label="Salt &amp; Cedar" data-book="cedar" data-page="#cfe5d3|#123b33|#ff9d78" data-tone="rgba(18,64,54,.62)|#eafaf0|#ff9d78|#40150a" style="--b:#1c4941;--t:#f3e4c8;--s:#e06d43;--h:80%;--w:40px"><span>Salt &amp; Cedar</span></button></div>
+        </div>
+        <div class="phone" style="--w: clamp(280px, 29vw, 400px)"><svg class="blob " viewBox="0 0 200 200" aria-hidden="true"><use href="#b9"/></svg><div class="screen" id="shown"><img src="../shots/players/lemons.webp" alt="Too Many Lemons" width="700" height="1518" loading="lazy"></div></div>
       </div>
     </section>
-
-    <section class="trio" id="listening">
-      <img class="glow" src="/glassbook/shots/speed.webp" alt="" aria-hidden="true">
-      <h2>원하는 대로 들어요.</h2>
-      <p>챕터 사이를 오가고, 속도를 0.5배에서 2배까지 바꾸고, 무음은 건너뛰고 작은 목소리는 키울 수 있어요. 타이머는 챕터 끝에 멈출 수 있고, 휴대폰을 흔들면 다시 시작해요. 다시 듣고 싶은 순간은 북마크로 남겨 두세요.</p>
-      <div class="speeds latin" aria-hidden="true"><span>0.75x</span><span class="on">1x</span><span>1.25x</span><span>1.5x</span><span>2x</span></div>
-      <div class="trio-phones">
-        <img class="phone side" src="/glassbook/shots/speed.webp" alt="무음 건너뛰기와 음성 강조가 있는 속도 및 사운드" width="600" height="1249" loading="lazy">
-        <img class="phone" src="/glassbook/shots/player2.webp" alt="커버 색을 입은 플레이어" width="600" height="1249" loading="lazy">
-        <img class="phone side" src="/glassbook/shots/chapters.webp" alt="책의 챕터 목록" width="600" height="1249" loading="lazy">
-      </div>
-    </section>
-
-    <section class="sync" id="google">
-      <img class="glow" src="/glassbook/shots/book.webp" alt="" aria-hidden="true">
-      <div>
-        <h2>내 보관함을,<br>모든 휴대폰에서.</h2>
-        <p>원하면 Google로 로그인하세요. 책마다 들은 위치, 북마크, 컬렉션, 듣고 싶은 책 목록이 로그인한 모든 휴대폰에서 그대로 이어져요.</p>
-        <p>책 파일도 내 Google Drive에 보관할 수 있어요. 다른 휴대폰에서는 바로 재생되고, 듣는 동안 다운로드돼요.</p>
-        <p class="note">모두 내 Drive의 GlassBook 폴더에 있어요. GlassBook 서버는 없어요.</p>
-      </div>
-      <div class="drive" aria-hidden="true">
-        <div class="drive-label">GOOGLE DRIVE</div>
-        <div class="drive-row">
-          <span class="drive-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5z"/><path d="M12 15v-5"/><path d="m9.5 12 2.5-2.5 2.5 2.5"/></svg></span>
-          <span class="drive-text"><strong>Drive에 책 보관</strong><small>업로드할 책 3권</small></span>
-          <span class="drive-switch"></span>
-        </div>
-        <div class="drive-row">
-          <span class="drive-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg></span>
-          <span class="drive-text"><strong>Wi-Fi에서만</strong></span>
-          <span class="drive-switch"></span>
-        </div>
-        <div class="drive-book">
-          <img src="/glassbook/shots/cover.webp" alt="" width="48" height="48">
-          <span class="drive-text"><strong>The Divorce</strong><small>Drive에 업로드 중</small><span class="drive-bar"><span></span></span></span>
+    <section class="field glass flip" id="glass" data-title="평평한 색, 진짜 유리" data-cover="orchard" data-tone="rgba(74,52,6,.62)|#fff6da|#ffd45e|#3a2700">
+      <div class="wrap">
+        <h2>평평한 색, 진짜 유리.</h2>
+        <p class="intro">1.5의 새 모습, Material Glass예요. 페이지는 색이 가득한 평면이고 떠 있는 것만 유리예요. 아래쪽 막대와 메뉴, 플레이어 패널이 스크롤하는 동안 뒤에 있는 것을 굴절시켜요. 뿌연 Frosted와 더 맑은 Liquid 중에서 고를 수 있어요.</p>
+        <div class="three-up">
+          <figure><svg class="blob " viewBox="0 0 200 200" aria-hidden="true" style="--c:#ff9a4a"><use href="#b9"/></svg><div class="phone"><div class="screen"><video class="clip" data-src="../clips/player.mp4" poster="../clips/player.webp" width="616" height="1336" loop muted playsinline preload="none" aria-label="미니 플레이어를 끌어올리면 표지와 제목, 재생 선이 함께 올라와요."></video></div></div><figcaption>미니 플레이어를 끌어올리면 표지와 제목, 재생 선이 함께 올라와요.</figcaption></figure>
+          <figure><svg class="blob " viewBox="0 0 200 200" aria-hidden="true" style="--c:#8ee3cb"><use href="#b12"/></svg><div class="phone"><div class="screen"><video class="clip" data-src="../clips/panel.mp4" poster="../clips/panel.webp" width="616" height="1336" loop muted playsinline preload="none" aria-label="막대를 따라 밀면 챕터, 북마크, 대본, 속도, 타이머로 바로 가요."></video></div></div><figcaption>막대를 따라 밀면 챕터, 북마크, 대본, 속도, 타이머로 바로 가요.</figcaption></figure>
+          <figure><svg class="blob " viewBox="0 0 200 200" aria-hidden="true" style="--c:#ffb9cb"><use href="#b8"/></svg><div class="phone"><div class="screen"><video class="clip" data-src="../clips/menu.mp4" poster="../clips/menu.webp" width="616" height="1336" loop muted playsinline preload="none" aria-label="책을 길게 누르면 표지에서 메뉴가 흘러나와요. 손을 떼지 않고 밀어서 고르세요."></video></div></div><figcaption>책을 길게 누르면 표지에서 메뉴가 흘러나와요. 손을 떼지 않고 밀어서 고르세요.</figcaption></figure>
         </div>
       </div>
     </section>
-
-    <section class="free">
-      <img class="glow" src="/glassbook/icon.webp" alt="" aria-hidden="true">
-      <h2>무료. 광고도,<br>구독도 없어요.</h2>
-      <div class="columns">
-        <div>
-          <h3>내 데이터</h3>
-          <p>책과 들은 기록은 휴대폰에만 있고, 저에게 전송되는 것은 없어요. GlassBook은 Audible 카탈로그와 Open Library에서 책 정보를 찾을 때, GitHub에서 업데이트를 확인할 때, 그리고 로그인했다면 내 Google Drive에 보관함을 저장할 때만 인터넷을 써요. 자세한 내용은 <a href="/glassbook/privacy/">개인정보 처리방침</a>에 있어요.</p>
-        </div>
-        <div>
-          <h3>GlassBook에는 또</h3>
-          <p>M4B, MP3, M4A, Opus, FLAC 등을 지원하고, 여러 파일로 나뉜 책은 한 권으로 재생해요. 한 주가 보이는 청취 기록, 듣고 싶은 책 목록, 새 휴대폰으로 옮기는 백업 파일, 홈 화면 위젯, Android Auto, 가로 화면과 폴더블용 화면, 그리고 한국어, 영어, 독일어, 스페인어, 네덜란드어.</p>
+    <section class="field tv" id="tv" data-title="이제 TV에서도" data-cover="lighthouse" data-tone="rgba(84,34,8,.62)|#fff0e2|#ffc48a|#481a02">
+      <div class="blobs"><svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b9"/></svg><svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b8"/></svg></div>
+      <div class="wrap">
+        <div class="tv-head"><h2>이제 TV에서도.</h2><div><p class="intro" style="margin-top:0">같은 APK 안에 리모컨용 화면이 따로 들어 있어요. 휴대폰으로 코드를 스캔해 로그인하면 책과 듣던 위치가 그대로 있고, Google Drive에 둔 책은 바로 재생돼요.</p><p class="aside">계정이 없어도 괜찮아요. TV나 TV에 꽂은 USB에 있는 오디오북을 찾아 줘요.</p></div></div>
+        <div class="set">
+          <img class="pile" src="../pile.svg" alt="" width="420" height="260">
+          <div class="tube"><div><img src="../shots/tv/player.webp" srcset="../shots/tv/player-s.webp 820w, ../shots/tv/player.webp 1600w" sizes="(max-width: 700px) 94vw, 1220px" alt="플레이어" width="1600" height="900" loading="lazy"></div></div>
+          <img class="friend" src="../friend.svg" alt="" width="520" height="560" loading="lazy">
+          <div class="pills" role="radiogroup" aria-label="화면 고르기"><button type="button" role="radio" aria-checked="true" data-tv="player">플레이어</button><button type="button" role="radio" aria-checked="false" data-tv="listen">지금 듣기</button><button type="button" role="radio" aria-checked="false" data-tv="chapters">챕터</button><button type="button" role="radio" aria-checked="false" data-tv="read">따라 읽기</button><button type="button" role="radio" aria-checked="false" data-tv="search">검색</button></div>
         </div>
       </div>
     </section>
-
-    <section class="install">
-      <span class="bubble one" aria-hidden="true"></span>
-      <span class="bubble two slow" aria-hidden="true"></span>
-      <h2>GlassBook 시작하기.</h2>
-      <p class="intro">APK를 내려받아 휴대폰에서 열면 끝이에요. 업데이트는 앱이 알아서 확인하니 한 번만 설치하면 돼요.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/theglassmaker/GlassBook-for-Android/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          안드로이드용 다운로드
-        </a>
-        <a class="button" href="https://buymeacoffee.com/theglassmaker">커피 한 잔 후원하기</a>
+    <section class="field read flip" id="read" data-title="따라 읽기" data-cover="lighthouse" data-tone="rgba(196,206,246,.58)|#101b44|#24387c|#f1f3ff">
+      <div class="night"><svg viewBox="0 0 1440 900" aria-hidden="true"><defs><linearGradient id="beam" x1="1" x2="0"><stop stop-color="#ffe9a8" stop-opacity=".85"/><stop offset=".8" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><linearGradient id="beam2"><stop stop-color="#ffe9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><g class="stars" fill="#fff"><circle cx="1322" cy="266" r="1.6" opacity="0.58"/><circle cx="904" cy="446" r="2.5" opacity="0.89"/><circle cx="995" cy="33" r="1.4" opacity="0.86"/><circle cx="1405" cy="541" r="2.7" opacity="0.66"/><circle cx="939" cy="349" r="2.0" opacity="0.47"/><circle cx="1427" cy="558" r="2.0" opacity="0.65"/><circle cx="1203" cy="399" r="2.1" opacity="0.37"/><circle cx="1098" cy="230" r="2.7" opacity="0.66"/><circle cx="1212" cy="223" r="1.7" opacity="0.83"/><circle cx="1370" cy="476" r="2.0" opacity="0.64"/><circle cx="1303" cy="268" r="2.2" opacity="0.39"/><circle cx="1402" cy="229" r="2.0" opacity="0.60"/><circle cx="1115" cy="158" r="2.7" opacity="0.90"/><circle cx="1379" cy="427" r="1.5" opacity="0.63"/><circle cx="1142" cy="108" r="1.2" opacity="0.61"/><circle cx="1389" cy="452" r="2.5" opacity="0.89"/><circle cx="1223" cy="363" r="1.9" opacity="0.54"/><circle cx="1107" cy="191" r="1.3" opacity="0.72"/><circle cx="1372" cy="276" r="2.7" opacity="0.43"/><circle cx="1300" cy="460" r="2.4" opacity="0.36"/><circle cx="1060" cy="527" r="1.3" opacity="0.49"/><circle cx="1263" cy="342" r="2.2" opacity="0.54"/><circle cx="1313" cy="122" r="1.6" opacity="0.72"/><circle cx="1402" cy="371" r="1.2" opacity="0.79"/><circle cx="992" cy="331" r="1.2" opacity="0.66"/><circle cx="1005" cy="540" r="1.5" opacity="0.47"/><circle cx="1057" cy="505" r="2.0" opacity="0.61"/><circle cx="1057" cy="397" r="1.7" opacity="0.60"/><circle cx="1136" cy="513" r="2.0" opacity="0.45"/><circle cx="1289" cy="489" r="1.4" opacity="0.73"/><circle cx="1236" cy="325" r="2.1" opacity="0.67"/><circle cx="1421" cy="494" r="2.5" opacity="0.72"/><circle cx="1044" cy="224" r="2.5" opacity="0.49"/><circle cx="1054" cy="330" r="2.3" opacity="0.84"/><circle cx="1002" cy="283" r="2.6" opacity="0.54"/><circle cx="1296" cy="373" r="1.6" opacity="0.90"/><circle cx="1155" cy="513" r="1.4" opacity="0.95"/><circle cx="1260" cy="221" r="2.6" opacity="0.43"/><circle cx="1199" cy="477" r="1.4" opacity="0.79"/><circle cx="1020" cy="533" r="1.5" opacity="0.41"/><circle cx="1404" cy="259" r="2.5" opacity="0.60"/><circle cx="1249" cy="33" r="2.4" opacity="0.43"/><circle cx="1016" cy="324" r="1.7" opacity="0.76"/><circle cx="1188" cy="141" r="1.0" opacity="0.47"/><circle cx="903" cy="256" r="2.2" opacity="0.90"/><circle cx="905" cy="370" r="2.7" opacity="0.42"/></g><g class="beam"><path d="M1108 470L120 250V690Z" fill="url(#beam)"/><path d="M1132 470L1500 396V544Z" fill="url(#beam2)"/></g><path d="M0 800C250 740 520 830 800 780S1260 740 1440 776V900H0Z" fill="#0b1734"/><path d="M930 836C980 752 1050 738 1120 738S1270 760 1318 846L1440 880V900H880Z" fill="#070f24"/><path d="M1078 506H1162L1190 780H1050Z" fill="#f4ead8"/><path d="M1073 556H1167L1173 620H1067ZM1060 684H1180L1186 748H1054Z" fill="#d8573f"/><rect x="1064" y="490" width="112" height="19" rx="4" fill="#0a1330"/><rect x="1088" y="440" width="64" height="52" fill="#ffe9a8"/><path d="M1078 443L1120 396 1162 443Z" fill="#d8573f"/><path d="M0 862C300 832 600 884 880 860S1260 842 1440 872V900H0Z" fill="#050b1b"/></svg></div>
+      <div class="wrap">
+        <div class="copy">
+          <h2>들으면서 따라 읽기.</h2>
+          <p class="intro">책을 글로 옮겨서, 읽히는 단어를 눈으로 따라갈 수 있어요. 음성 인식 모델을 한 번만 내려받으면 휴대폰이 혼자서 하고, 오디오는 휴대폰 밖으로 나가지 않아요. TV에서도 볼 수 있어요.</p>
+          <div class="lines" lang="en"><button type="button"><b>By morning she had a list of names,</b></button><button type="button"><b>and by noon she had crossed out all but two.</b></button><button type="button"><b>The lamp had been lit every night for forty years,</b></button><button type="button"><b>and in all that time nobody had asked</b></button><button type="button"><b>who paid for the oil.</b></button></div>
+          <p class="aside">줄을 누르면 책도 그 자리부터 들려줘요.</p>
+        </div>
       </div>
-      <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glassbook.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ftheglassmaker%2FGlassBook-for-Android%22%2C%22author%22%3A%22theglassmaker%22%2C%22name%22%3A%22GlassBook%22%7D"><img src="/glasscast/obtainium.png" alt="Obtainium에서 받기" width="161" height="48"></a>
+    </section>
+    <section class="field nook" id="nook" data-title="나만의 독서 자리" data-cover="winter-station" data-tone="rgba(58,48,108,.62)|#f3f0ff|#ffcb55|#3a2700">
+      <div class="scenes" aria-hidden="true"></div>
+      <div class="wrap split">
+        <div class="copy">
+          <h2>나만의 독서 자리.</h2>
+          <p class="intro">페이지 뒤에 배경을 깔아 보세요. 책이 가득한 서재, 레몬, 들꽃, 아니면 지금 창밖의 날씨. 비와 눈, 번개는 정말 움직여요.</p>
+          <div class="pills" role="radiogroup" aria-label="배경 고르기"><button type="button" role="radio" aria-checked="true" data-nook="nook" data-page="#fff6ec|#262a63|#fff|rgba(222,226,255,.74)" data-tone="rgba(58,48,108,.62)|#f3f0ff|#ffcb55|#3a2700">나만의 서재</button><button type="button" role="radio" aria-checked="false" data-nook="lemons" data-page="#fff8ec|#3d2c05|#fff6dc|rgba(255,244,196,.78)" data-tone="rgba(84,62,8,.62)|#fff6dc|#ffd94f|#3a2a00">레몬</button><button type="button" role="radio" aria-checked="false" data-nook="flowers" data-page="#fff8ec|#123d22|#eefbe9|rgba(222,244,216,.78)" data-tone="rgba(22,70,40,.62)|#ecfbe8|#9fe3a4|#0c3318">들꽃</button><button type="button" role="radio" aria-checked="false" data-nook="clear" data-page="#79b7ea|#0c2a49|#e9f4ff|rgba(214,236,255,.5)" data-tone="rgba(16,52,92,.6)|#eaf5ff|#a9d6ff|#062a4c">맑은 하늘</button><button type="button" role="radio" aria-checked="false" data-nook="sunset" data-page="#e9b4a0|#4a1c14|#ffeee6|rgba(255,226,206,.5)" data-tone="rgba(92,34,26,.6)|#fff0e8|#ffb08a|#481204">노을</button><button type="button" role="radio" aria-checked="false" data-nook="rain" data-page="#182c40|#eaf3ff|#12263f|rgba(24,44,66,.5)" data-tone="rgba(208,226,246,.6)|#0e2237|#1f5f9e|#eaf4ff" data-moves>비</button><button type="button" role="radio" aria-checked="false" data-nook="snow" data-page="#adcbea|#14365c|#eef6ff|rgba(236,245,255,.55)" data-tone="rgba(24,58,98,.6)|#edf6ff|#b7dcff|#0b2d50" data-moves>눈</button><button type="button" role="radio" aria-checked="false" data-nook="storm" data-page="#152636|#eaf3ff|#12263f|rgba(20,34,52,.55)" data-tone="rgba(204,214,240,.6)|#121a36|#4b4fae|#f0efff" data-moves>폭풍우</button></div>
+          <p class="aside">날씨에는 약 10km 범위의 대략적인 위치만 쓰고, 도시 이름을 직접 입력해도 돼요.</p>
+        </div>
+        <div class="phone" style="--w: clamp(280px, 28vw, 390px)"><div class="screen" id="nook-screen"><img src="../shots/nook/nook.webp" alt="나만의 서재" width="700" height="1518" loading="lazy"></div></div>
+      </div>
+    </section>
+    <section class="field long flip" id="long" data-title="긴 책을 위해" data-cover="moon" data-tone="rgba(84,22,54,.6)|#ffeaf1|#ff9fbd|#4a0a2a">
+      <div class="wrap">
+        <h2>긴 책을 위해 만들었어요.</h2>
+        <div class="tiles">
+          <div class="tile t-sleep"><h3>같이 잠들어요.</h3><p>몇 분 뒤나 챕터가 끝날 때 멈추는 취침 타이머. 조금 더 듣고 싶으면 휴대폰을 흔드세요.</p><svg class="moon" viewBox="0 0 440 440" aria-hidden="true"><circle cx="220" cy="230" r="172" fill="#ffe08a"/><g fill="#ffd05c"><circle cx="120" cy="190" r="26"/><circle cx="166" cy="330" r="17"/><circle cx="330" cy="300" r="30"/><circle cx="312" cy="150" r="15"/></g><g fill="#fff"><path transform="translate(22 92) scale(1.5)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/><path transform="translate(70 34) scale(0.9)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/><path transform="translate(404 66) scale(1.3)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/><path transform="translate(424 372) scale(1)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/><path transform="translate(18 372) scale(0.9)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/><path transform="translate(216 18) scale(1.1)" d="M0-10C1.500-2.500 2.500-1.500 10 0 2.500 1.500 1.500 2.500 0 10-1.500 2.500-2.500 1.500-10 0-2.500-1.500-1.500-2.500 0-10Z"/></g></svg><img class="asleep" src="../asleep.svg" alt="" width="480" height="550" loading="lazy"></div>
+          <div class="tile t-speed"><h3>속도는 내 마음대로.</h3><p>0.5배에서 2배까지. 조용한 부분은 건너뛰고, 작은 목소리는 키워요.</p><div class="dial" aria-hidden="true">1x</div><div class="speeds" role="radiogroup" aria-label="속도 고르기"><button type="button" role="radio" aria-checked="false" data-speed="0.75">0.75x</button><button type="button" role="radio" aria-checked="true" data-speed="1">1x</button><button type="button" role="radio" aria-checked="false" data-speed="1.25">1.25x</button><button type="button" role="radio" aria-checked="false" data-speed="1.5">1.5x</button><button type="button" role="radio" aria-checked="false" data-speed="2">2x</button></div><p class="hours" data-says="아홉 시간짜리 책을 {0}시간 {1}분에." style="text-align:center;margin-left:auto;margin-right:auto" aria-live="polite">아홉 시간짜리 책을 9시간 12분에.</p></div>
+          <div class="tile t-top"><h3>지금 인기 있는 20권.</h3><p>전체 순위와 16개 장르별 순위. 샘플을 들어 보고 마음에 들면 듣고 싶은 책에 담아 두세요.</p><div class="phone"><div class="screen"><img src="../shots/search.webp" alt="" width="640" height="1387" loading="lazy"></div></div></div>
+          <div class="tile t-week"><h3>차오르는 한 주.</h3><p>기록은 들은 책의 색으로 차오르는 유리관이에요. 하루를 누르면 그날만 볼 수 있어요.</p><div class="tubes" aria-hidden="true"><div class="day" style="--i:0"></div><div class="day" style="--i:1"><i style="--h:76%;--c:#9ad7c6"><b style="--f:1;background:#9ad7c6"></b></i><img src="../shots/covers/map.webp" alt="" style="--h:76%" width="96" height="96" loading="lazy"></div><div class="day" style="--i:2"><i style="--h:58%;--c:#7fb0f5"><b style="--f:1;background:#7fb0f5"></b></i><img src="../shots/covers/lemons.webp" alt="" style="--h:58%" width="96" height="96" loading="lazy"></div><div class="day" style="--i:3"><i style="--h:100%;--c:#c9694a"><b style="--f:0.45;background:#c9694a"></b><b style="--f:0.55;background:#e58a5e"></b></i><img src="../shots/covers/copper-sky.webp" alt="" style="--h:100%" width="96" height="96" loading="lazy"></div><div class="day" style="--i:4"><i style="--h:88%;--c:#c98a2c"><b style="--f:0.4;background:#c98a2c"></b><b style="--f:0.6;background:#f0b24c"></b></i><img src="../shots/covers/orchard.webp" alt="" style="--h:88%" width="96" height="96" loading="lazy"></div><div class="day" style="--i:5"><i style="--h:62%;--c:#b79be8"><b style="--f:0.5;background:#b79be8"></b><b style="--f:0.5;background:#8f9ff0"></b></i><img src="../shots/covers/lighthouse.webp" alt="" style="--h:62%" width="96" height="96" loading="lazy"></div><div class="day" style="--i:6"></div></div><div class="days" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div></div>
+          <div class="tile t-covers"><div><h3>더 마음에 드는 표지로.</h3><p>아무 책에나 직접 고른 정사각형 그림을 입히세요. GlassBook이 써 주는 프롬프트로 AI 앱에 새로 그려 달라고 해도 돼요. 앱 전체가 새 표지에서 색을 가져와요.</p></div><div class="swap"><img src="../shots/cover-before.webp" alt="평범한 사진 표지" width="500" height="500" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></svg><img src="../shots/cover-after.webp" alt="그림으로 바꾼 같은 책" width="500" height="500" loading="lazy"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="field drive" id="drive" data-title="책은 내 드라이브에" data-cover="cedar" data-tone="rgba(34,36,104,.6)|#eceeff|#c6ccff|#191b55">
+      <div class="wrap split">
+        <div class="copy"><h2>책은 내 드라이브에.</h2><p class="intro">원하면 Google로 로그인하세요. 듣던 위치와 북마크, 모음이 내가 쓰는 모든 휴대폰과 TV에 그대로 있어요. 책도 함께 두면 다음 기기에서 바로 재생돼요.</p><p class="intro">모두 직접 열어 볼 수 있는 GlassBook 폴더 안에 있어요. GlassBook 서버는 없어요.</p></div>
+        <div class="folder">
+          <img class="peek" src="../shots/covers/paper-garden.webp" alt="" width="192" height="192" loading="lazy"><img class="peek" src="../shots/covers/cat.webp" alt="" width="192" height="192" loading="lazy"><img class="peek" src="../shots/covers/small-hours.webp" alt="" width="192" height="192" loading="lazy">
+          <div class="front"><p class="name">GlassBook</p><ul><li><img src="../shots/covers/lighthouse.webp" alt="" width="44" height="44" loading="lazy"><span>The Lighthouse Hours<small>오디오와 챕터, 표지</small></span></li><li><img src="../shots/covers/cedar.webp" alt="" width="44" height="44" loading="lazy"><span>Salt &amp; Cedar<small>오디오와 챕터, 표지</small></span></li><li><img src="../shots/covers/lemons.webp" alt="" width="44" height="44" loading="lazy"><span>Too Many Lemons<small>오디오와 챕터, 표지</small></span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#ffcb55"/><path d="M12 14h20M12 22h20M12 30h12" fill="none" stroke="#5b3d00" stroke-width="3.400" stroke-linecap="round"/></svg><span>대본<small>챕터마다 파일 하나</small></span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#ff8e63"/><path d="M13 11h18a2 2 0 0 1 2 2v21l-11-6.500L11 34V13a2 2 0 0 1 2-2z" fill="#fff3ea"/></svg><span>GlassBook 보관함<small>듣던 위치, 북마크, 모음</small></span></li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="field looks flip" id="looks" data-title="세 가지 모습" data-cover="cat" data-tone="rgba(14,58,54,.62)|#eafbf5|#8ee3cb|#0b322e">
+      <div class="wrap">
+        <h2>세 가지 모습, 열아홉 개의 아이콘.</h2>
+        <p class="intro">Material Glass, Sea Glass, 그리고 오리지널. 밝게도 어둡게도 쓸 수 있고, 어떤 배경과도 어울려요.</p>
+        <div class="three"><figure><div class="phone"><div class="screen"><img src="../shots/looks/original.webp" alt="오리지널" width="640" height="1387" loading="lazy"></div></div><figcaption>오리지널</figcaption></figure><figure><div class="phone"><div class="screen"><img src="../shots/looks/material.webp" alt="Material Glass" width="640" height="1387" loading="lazy"></div></div><figcaption>Material Glass</figcaption></figure><figure><div class="phone"><div class="screen"><img src="../shots/looks/sea.webp" alt="Sea Glass" width="640" height="1387" loading="lazy"></div></div><figcaption>Sea Glass</figcaption></figure></div>
+        <div class="icons" aria-hidden="true"><img src="../shots/icons/liquid_glass.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/prism.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/clear.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/dark.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/graphite.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/ocean.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/ember.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/emerald.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/original.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/midnight.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/paper.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/sea_glass.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/pebble.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/shore.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/tide.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/lagoon.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/rose.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/amber.webp" alt="" width="192" height="192" loading="lazy"><img src="../shots/icons/mint.webp" alt="" width="192" height="192" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="field free" id="free" data-title="무료" data-cover="paper-garden" data-tone="rgba(88,26,12,.62)|#fff0ea|#ffbfa5|#48120a">
+      <div class="blobs"><svg class="blob " viewBox="0 0 200 200" aria-hidden="true"><use href="#b9"/></svg></div>
+      <div class="wrap">
+        <h2>무료예요. 광고도 구독도 없어요.</h2>
+        <div class="columns"><div><h3>내 데이터</h3><p>책과 듣는 기록은 휴대폰에 있고, 저에게는 아무것도 오지 않아요. GlassBook이 인터넷에 연결하는 건 책 정보를 찾을 때, GitHub에서 업데이트를 확인할 때, 날씨 배경을 켰을 때, 그리고 로그인한 뒤 내 Google Drive에 보관함을 둘 때예요. 자세한 내용은 <a href="../privacy/">개인정보 처리방침</a>(영어)에 있어요.</p></div><div><h3>이것도 있어요</h3><p>M4B, MP3, M4A, Opus, FLAC 등을 재생하고, 여러 파일로 나뉜 책도 한 권으로 이어져요. 챕터, 북마크, 모음, 홈 화면 위젯, Android Auto, 백업, 태블릿과 폴더블 화면. 한국어, 영어, 독일어, 스페인어, 네덜란드어로 쓸 수 있어요.</p></div></div>
+      </div>
+    </section>
+    <section class="field end flip" id="end" data-title="끝" data-cover="lighthouse" data-tone="rgba(206,204,255,.56)|#16184a|#33369a|#f3f1ff">
+      <div class="wrap">
+        <img class="asleep" src="../asleep.svg" alt="" width="480" height="550" loading="lazy">
+        <h2>끝.</h2>
+        <p class="intro">이제 재미있는 일만 남았어요. APK를 내려받아 휴대폰이나 TV에서 열고 책을 한 권 고르세요. 그다음 업데이트는 GlassBook이 알아서 찾아요.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/theglassmaker/GlassBook-for-Android/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>안드로이드용 다운로드</a><a class="button" href="https://github.com/theglassmaker/GlassBook-for-Android">코드 보기</a><a class="button" href="https://buymeacoffee.com/theglassmaker">커피 한 잔 사 주기</a></div>
+        <a class="badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.glassbook.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ftheglassmaker%2FGlassBook-for-Android%22%2C%22author%22%3A%22theglassmaker%22%2C%22name%22%3A%22GlassBook%22%7D"><img src="../obtainium.png" alt="Obtainium에서 받기" width="190" height="56" loading="lazy"></a>
+        <p class="contact">궁금한 점이나 아이디어가 있으면 X에서 <a href="https://x.com/thegIassmaker">@thegIassmaker</a>로 알려 주세요.</p>
+        <footer><p><a href="../privacy/">개인정보</a><a href="https://github.com/theglassmaker/GlassBook-for-Android">GitHub</a><a href="https://x.com/thegIassmaker">X</a><a href="../" lang="en">English</a><a href="../../">The Glass Maker</a></p><p class="small">사진 속 책은 모두 지어낸 책이에요.</p></footer>
+      </div>
     </section>
   </main>
-
-  <footer class="wrap">
-    <a href="/glassbook/privacy/">개인정보 처리방침</a><span class="dot">·</span><a class="latin" href="https://github.com/theglassmaker/GlassBook-for-Android">GitHub</a><span class="dot">·</span><a class="latin" href="/glassbook/" lang="en">English</a><span class="dot">·</span><a class="latin" href="/">theglassmaker</a>
-  </footer>
-
-  <div class="mini" id="mini">
-    <div class="mini-shadow" aria-hidden="true"></div>
-    <div class="mini-bg" aria-hidden="true"></div>
-    <a class="mini-card" href="https://github.com/theglassmaker/GlassBook-for-Android/releases/latest" aria-label="안드로이드용 GlassBook 다운로드">
-      <span class="mini-row">
-        <span class="mini-text">
-          <span class="mini-title latin">GlassBook</span>
-          <span class="mini-sub">안드로이드용 무료 오디오북 플레이어</span>
-          <svg class="mini-wave" aria-hidden="true"><path class="played"/><line class="rest" y1="4" y2="4"/><circle class="dot" cy="4" r="1.3"/></svg>
-        </span>
-        <span class="mini-button" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
-      </span>
-    </a>
-    <img class="mini-art" src="/glassbook/icon.webp" alt="" width="48" height="48">
-    <svg class="mini-ring" aria-hidden="true"><path class="track"/><path class="arc"/></svg>
-    <button class="mini-bubble" type="button" aria-label="다운로드 보기" hidden></button>
+  <dialog class="film" aria-label="영상 보기"><button class="film-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button><video data-src="../clips/glassbook-1.5.mp4" poster="../clips/glassbook-1.5.webp" width="1280" height="720" controls playsinline preload="none"></video></dialog>
+  <div class="player" id="player" role="region" aria-label="오디오북처럼 듣는 페이지">
+    <div class="pane"></div>
+    <nav class="chapters" id="chapters" aria-label="챕터"><ol></ol></nav>
+    <div class="row">
+      <button class="what" type="button" aria-expanded="false" aria-controls="chapters"><span class="art" data-from="../shots/covers/"></span><span class="words"><strong>이야기 시간</strong><small></small><svg class="wave" aria-hidden="true"><path class="done"/><path class="rest"/></svg></span></button>
+      <button class="round list" type="button" aria-label="챕터" tabindex="-1"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+      <button class="play" type="button" aria-label="페이지 재생"><svg class="go" aria-hidden="true"><use href="#i-play"/></svg><svg class="pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
   </div>
-  <script src="/glasscast/mini.js" defer></script>
+  <script src="../glass.js"></script>
+  <script src="../page.js"></script>
+  <script src="../player.js"></script>
 </body>
 </html>
